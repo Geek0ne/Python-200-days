@@ -393,7 +393,7 @@ Python 3.11 引入了**自适应解释器（Adaptive Interpreter）**，也叫 *
 
 - CPU 密集型任务无法利用多核
 - I/O 操作时会释放 GIL（文件读写、网络请求等）
-- Python 3.12+ 开始逐步移除 GIL（PEP 703）
+- 从 Python 3.13 起，官方提供可选的 free-threaded 构建（PEP 703）；普通构建仍有 GIL
 
 ---
 

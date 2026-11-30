@@ -123,6 +123,9 @@ def parse_day(day_dir: Path) -> Day | None:
             title = t.strip()
 
     code_dir = day_dir / "code"
+    code_files = len([p for p in code_dir.rglob("*")
+                      if p.is_file() and "__pycache__" not in p.parts
+                      and p.suffix != ".pyc"]) if code_dir.is_dir() else 0
     return Day(
         num=num,
         slug=day_dir.name,
@@ -131,13 +134,11 @@ def parse_day(day_dir: Path) -> Day | None:
         # ⚠️ 不要用目录名做 slug——中文会被剥掉（day-170-定时任务 → day-170-），
         #    既难看又可能撞名（多个课只剩编号相同）。
         url_slug=f"day-{num:03d}",
-        has_code=code_dir.is_dir(),
+        has_code=code_files > 0,
         has_exercises=(day_dir / "exercises" / "checklist.md").exists(),
         has_diagrams=(day_dir / "diagrams" / "README.md").exists(),
         readme_lines=len(readme.read_text(encoding="utf-8").splitlines()) if readme.exists() else 0,
-        code_files=len([p for p in code_dir.rglob("*")
-                        if p.is_file() and "__pycache__" not in p.parts
-                        and p.suffix != ".pyc"]) if code_dir.is_dir() else 0,
+        code_files=code_files,
     )
 
 
@@ -420,7 +421,6 @@ def ascii_name(name: str, used: set) -> str:
 
 def build_lessons(repo: Path, out: Path, days: list[Day]) -> dict:
     """为每一门课生成独立 HTML 页面，并把 code/ 源码拷进去供下载。"""
-    by_num = {d.num: d for d in days}
     ordered = sorted(days, key=lambda d: d.num)
     stats = {"pages": 0, "code_files": 0, "subpages": 0, "mermaid": 0, "errors": []}
 
@@ -432,38 +432,9 @@ def build_lessons(repo: Path, out: Path, days: list[Day]) -> dict:
         prev_day = ordered[i - 1] if i > 0 else None
         next_day = ordered[i + 1] if i < len(ordered) - 1 else None
 
-        # 正文
-        readme = src / "README.md"
-        if readme.exists():
-            md = readme.read_text(encoding="utf-8")
-            stats["mermaid"] += md.count("```mermaid")
-            try:
-                page = md2html.render_lesson(
-                    md, day=day, prev_day=prev_day, next_day=next_day,
-                    all_days=ordered, site_root="..",
-                )
-                (dst / "index.html").write_text(page, encoding="utf-8")
-                stats["pages"] += 1
-            except Exception as e:
-                stats["errors"].append(f"{day.slug} 正文渲染失败: {type(e).__name__}: {e}")
-
-        # 附属页：练习 / 图解
-        for sub, fname in (("exercises", "checklist.md"), ("diagrams", "README.md")):
-            p = src / sub / fname
-            if not p.exists():
-                continue
-            try:
-                title = "练习与清单" if sub == "exercises" else "图解"
-                (dst / f"{sub}.html").write_text(
-                    md2html.render_subpage(p.read_text(encoding="utf-8"),
-                                           title=f"Day {day.num} · {title}", day=day),
-                    encoding="utf-8")
-                stats["subpages"] += 1
-            except Exception as e:
-                stats["errors"].append(f"{day.slug}/{sub} 渲染失败: {type(e).__name__}: {e}")
-
         # 代码拷进站点，可直接下载（含嵌套目录与非 .py 文件，如 Dockerfile/requirements）
         cdir = src / "code"
+        code_routes: dict[str, str] = {}
         if cdir.is_dir():
             target = dst / "code"
             target.mkdir(exist_ok=True)
@@ -480,15 +451,17 @@ def build_lessons(repo: Path, out: Path, days: list[Day]) -> dict:
                     # 让同名目录"撞名"加序号）；目录与文件用各自的冲突集合，
                     # 避免 broken/ 与 broken.py 这类合法共存被误判。
                     ascii_parts = []
-                    for comp in rel.parts[:-1]:
+                    for depth, comp in enumerate(rel.parts[:-1], start=1):
                         key = ("/".join(ascii_parts), comp)
                         if key not in dir_map:
                             dir_map[key] = ascii_name(
                                 comp, dir_used.setdefault("/".join(ascii_parts), set()))
                         ascii_parts.append(dir_map[key])
+                        code_routes["/".join(rel.parts[:depth])] = "/".join(ascii_parts)
                     ascii_parts.append(
                         ascii_name(rel.name, used.setdefault("/".join(ascii_parts), set())))
                     ascii_rel = Path(*ascii_parts)
+                    code_routes[rel.as_posix()] = ascii_rel.as_posix()
                     dest = target / ascii_rel
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     if f.suffix == ".py":
@@ -504,22 +477,72 @@ def build_lessons(repo: Path, out: Path, days: list[Day]) -> dict:
                 except Exception as e:
                     stats["errors"].append(f"{day.slug}/{rel.as_posix()} 拷贝失败: {e}")
             if listing:
-                rows = "".join(
-                    f'<li><a href="{a}">{a}</a>'
-                    + (f'<span class="orig">原名：{html.escape(o)}</span>' if a != o else "")
-                    + "</li>"
-                    for a, o in listing)
-                (target / "index.html").write_text(
-                    f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
-                    f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-                    f'<title>Day {day.num} 代码</title>'
-                    f'<link rel="stylesheet" href="../../assets/style.css"></head>'
-                    f'<body><div class="wrap"><p><a href="../index.html">← 返回 Day {day.num} 正文</a></p>'
-                    f'<h2>Day {day.num} · {html.escape(day.title)}</h2>'
-                    f'<ul class="days">{rows}</ul></div></body></html>',
-                    encoding="utf-8")
+                parents = {Path(".")}
+                parents.update(Path(a).parent for a, _ in listing)
+                for parent in sorted(parents,
+                                     key=lambda p: (len(p.parts), p.as_posix())):
+                    prefix = parent.as_posix()
+                    if prefix == ".":
+                        prefix = ""
+                    rows = []
+                    for ascii_rel, orig_rel in listing:
+                        if prefix and not ascii_rel.startswith(prefix + "/"):
+                            continue
+                        rel_link = ascii_rel[len(prefix) + 1:] if prefix else ascii_rel
+                        rows.append(
+                            f'<li><a href="{html.escape(rel_link, quote=True)}">'
+                            f'{html.escape(rel_link)}</a>'
+                            + (f'<span class="orig">原名：{html.escape(orig_rel)}</span>'
+                               if ascii_rel != orig_rel else "")
+                            + "</li>"
+                        )
+                    depth = 0 if parent == Path(".") else len(parent.parts)
+                    index = target / parent / "index.html"
+                    index.parent.mkdir(parents=True, exist_ok=True)
+                    index.write_text(
+                        f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+                        f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+                        f'<title>Day {day.num} 代码</title>'
+                        f'<link rel="stylesheet" href="{"../" * (depth + 2)}assets/style.css"></head>'
+                        f'<body><div class="wrap"><p><a href="{"../" * (depth + 1)}index.html">'
+                        f'← 返回 Day {day.num} 正文</a></p>'
+                        f'<h2>Day {day.num} · {html.escape(day.title)}</h2>'
+                        f'<ul class="days">{"".join(rows)}</ul></div></body></html>',
+                        encoding="utf-8")
 
-    _ = by_num  # 保留引用，避免误删
+        # 正文
+        readme = src / "README.md"
+        if readme.exists():
+            md = readme.read_text(encoding="utf-8")
+            stats["mermaid"] += md2html.count_mermaid_blocks(md)
+            try:
+                page = md2html.render_lesson(
+                    md, day=day, prev_day=prev_day, next_day=next_day,
+                    all_days=ordered, site_root="..", code_routes=code_routes,
+                )
+                (dst / "index.html").write_text(page, encoding="utf-8")
+                stats["pages"] += 1
+            except Exception as e:
+                stats["errors"].append(f"{day.slug} 正文渲染失败: {type(e).__name__}: {e}")
+
+        # 附属页：练习 / 图解
+        for sub, fname in (("exercises", "checklist.md"), ("diagrams", "README.md")):
+            p = src / sub / fname
+            if not p.exists():
+                continue
+            try:
+                title = "练习与清单" if sub == "exercises" else "图解"
+                (dst / f"{sub}.html").write_text(
+                    md2html.render_subpage(
+                        p.read_text(encoding="utf-8"),
+                        title=f"Day {day.num} · {title}", day=day,
+                        all_days=ordered, source_subdir=sub, code_routes=code_routes,
+                    ),
+                    encoding="utf-8")
+                stats["subpages"] += 1
+            except Exception as e:
+                stats["errors"].append(f"{day.slug}/{sub} 渲染失败: {type(e).__name__}: {e}")
+
     return stats
 
 
@@ -556,6 +579,7 @@ def build(repo: Path, out: Path) -> dict:
     # 教训：CNAME 若只手动加在 gh-pages 上，每天发布时的 `rm -rf *` 会把它删掉，
     # 导致 Pages 绑定丢失、域名 404（2026-10-02 实测）。放进 dist 才能随发布一起走。
     out.joinpath("CNAME").write_text(CUSTOM_DOMAIN + "\n", encoding="utf-8")
+    out.joinpath(".nojekyll").touch()
 
     # 便于机器读取的清单
     manifest = {

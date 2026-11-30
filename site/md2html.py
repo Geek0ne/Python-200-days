@@ -18,8 +18,10 @@ Markdown → HTML 渲染器（Python-200-days 静态站专用）
 from __future__ import annotations
 
 import html as htmllib
+import posixpath
 import re
 from dataclasses import dataclass
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 import markdown
 from pygments import highlight
@@ -32,14 +34,16 @@ _FMT = HtmlFormatter(nowrap=True, cssclass="hl")
 # ---------------------------------------------------------------------------
 # 预处理：把 mermaid / ASCII 块换成占位符，渲染后再放回
 # ---------------------------------------------------------------------------
-# 围栏行（行首允许引用块前缀 "> "，反引号允许被反斜杠转义，支持 3+ 个反引号）。
-# 支持转义形式：源文件里出现过 `\`\`\`text` 这种被整体转义的围栏（day-192）。
+# 围栏行（行首允许引用块前缀 "> "，反引号允许被反斜杠转义）。
+# CommonMark 允许反引号或波浪号，闭合围栏必须与开启围栏字符相同且长度不短。
 QPREFIX = r"(?:[ \t]*>[ \t]?)*"
 FENCE_OPEN = re.compile(
-    rf"^(?P<pre>{QPREFIX})(?P<indent>[ \t]*)(?P<ticks>(?:\\`|`){{3,}})(?P<lang>[\w+.#-]*)[ \t]*$"
+    rf"^(?P<pre>{QPREFIX})(?P<indent>[ \t]*)"
+    r"(?P<fence>(?:\\`|`){3,}|~{3,})(?P<lang>[\w+.#-]*)[ \t]*$"
 )
 FENCE_CLOSE = re.compile(
-    rf"^(?P<pre>{QPREFIX})(?P<indent>[ \t]*)(?P<ticks>(?:\\`|`){{3,}})[ \t]*$"
+    rf"^(?P<pre>{QPREFIX})(?P<indent>[ \t]*)"
+    r"(?P<fence>(?:\\`|`){3,}|~{3,})[ \t]*$"
 )
 
 # 这些语言的块是"图"不是"代码"：不套等宽、不高亮、必须原样
@@ -54,18 +58,16 @@ class Block:
     is_plain: bool = False
 
 
-def _ticklen(ticks: str) -> int:
-    return ticks.count("`")
+def _fence_info(fence: str) -> tuple[str, int]:
+    char = "~" if fence.startswith("~") else "`"
+    return char, fence.count(char)
 
 
 def extract_blocks(md: str) -> tuple[str, list[Block]]:
     r"""把围栏代码块抠出来，换成占位符。返回 (带占位符的 md, 块列表)。
 
-    比旧版正则多修三类真实踩坑：
-      ① 被转义的围栏（反引号前带反斜杠）——day-192 整课反引号被转义，旧版完全识别不出；
-      ② 引用块里的围栏（> ```bash）——旧版要求行首直接是反引号；
-      ③ N>3 个反引号的围栏——嵌套场景（```markdown 里包 ```bash）必须靠
-         "闭合反引号数 ≥ 开启数" 配对，否则整段正文会被吞进代码块。
+    支持反引号/波浪号、被转义的反引号、引用块内围栏和 N>3 围栏。
+    闭合围栏必须与开启围栏字符相同，且长度不短于开启围栏。
     """
     lines = md.split("\n")
     out: list[str] = []
@@ -80,8 +82,8 @@ def extract_blocks(md: str) -> tuple[str, list[Block]]:
             continue
 
         pre, indent = m.group("pre"), m.group("indent")
-        ticklen = _ticklen(m.group("ticks"))
-        escaped = "\\`" in m.group("ticks")
+        fence_char, fencelen = _fence_info(m.group("fence"))
+        escaped = "\\`" in m.group("fence")
         lang = (m.group("lang") or "").strip().lower()
         body_lines: list[str] = []
         i += 1
@@ -89,9 +91,11 @@ def extract_blocks(md: str) -> tuple[str, list[Block]]:
         while i < n:
             line = lines[i]
             cm = FENCE_CLOSE.match(line)
-            if cm and _ticklen(cm.group("ticks")) >= ticklen:
-                i += 1
-                break
+            if cm:
+                close_char, closelen = _fence_info(cm.group("fence"))
+                if close_char == fence_char and closelen >= fencelen:
+                    i += 1
+                    break
             s = line
             if pre and s.startswith(pre):
                 s = s[len(pre):]
@@ -157,6 +161,63 @@ def _make_md(nl2br: bool) -> "markdown.Markdown":
     return markdown.Markdown(extensions=exts, output_format="html")
 
 
+def count_mermaid_blocks(md: str) -> int:
+    return sum(block.is_mermaid for block in extract_blocks(md)[1])
+
+
+_LINK_RE = re.compile(r'(?P<prefix>\bhref\s*=\s*)(?P<quote>["\'])(?P<url>.*?)(?P=quote)', re.I)
+
+
+def rewrite_links(body_html: str, *, day, all_days, source_subdir: str = "",
+                  code_routes: dict[str, str] | None = None) -> str:
+    """把仓库内的相对链接映射为站点路由，外部链接和锚点保持不变。"""
+    by_slug = {item.slug: item for item in all_days}
+    source_dir = posixpath.join(day.slug, source_subdir) if source_subdir else day.slug
+    code_prefix = posixpath.join(day.slug, "code")
+    code_routes = code_routes or {}
+
+    def replace(match: re.Match) -> str:
+        raw = htmllib.unescape(match.group("url"))
+        parts = urlsplit(raw)
+        if parts.scheme or parts.netloc or not parts.path or parts.path.startswith("/"):
+            return match.group(0)
+        path = unquote(parts.path)
+        target = posixpath.normpath(posixpath.join(source_dir, path))
+        trailing = "/" if path.endswith("/") else ""
+        segments = target.split("/")
+        new_path: str | None = None
+
+        if segments and segments[0] in by_slug and segments[0] != day.slug:
+            target_day = by_slug[segments[0]]
+            rest = "/".join(segments[1:])
+            base = f"../{target_day.url_slug}/"
+            if rest in ("", "README.md"):
+                new_path = base
+            elif rest == "diagrams/README.md":
+                new_path = base + "diagrams.html"
+            elif rest == "exercises/checklist.md":
+                new_path = base + "exercises.html"
+            elif rest.startswith("code/"):
+                new_path = base + rest + trailing
+        elif target == posixpath.join(day.slug, "README.md"):
+            new_path = "index.html"
+        elif target == posixpath.join(day.slug, "diagrams", "README.md"):
+            new_path = "diagrams.html"
+        elif target == posixpath.join(day.slug, "exercises", "checklist.md"):
+            new_path = "exercises.html"
+        elif target.startswith(code_prefix + "/"):
+            rel = target[len(code_prefix) + 1:]
+            new_path = "code/" + code_routes.get(rel, rel) + trailing
+
+        if new_path is None:
+            return match.group(0)
+        mapped = urlunsplit(("", "", new_path, parts.query, parts.fragment))
+        return (match.group("prefix") + match.group("quote")
+                + htmllib.escape(mapped, quote=True) + match.group("quote"))
+
+    return _LINK_RE.sub(replace, body_html)
+
+
 def render_body(md_text: str, *, nl2br: bool) -> tuple[str, list[Block]]:
     """markdown 文本 → 正文 HTML（代码块已放回、details 内 markdown 已渲染）。"""
     md_text, blocks = extract_blocks(md_text)
@@ -206,11 +267,10 @@ _TAG_NAME_RE = re.compile(r"</?([a-zA-Z][\w-]*)")
 
 
 def wrap_code_lines(hl: str) -> str:
-    r"""把 pygments(nowrap) 高亮结果按物理行切开，每行包一层 <span class="cl">。
+    r"""把高亮结果按物理行切开，每行包一层 <span class="cl">。
 
-    行号由 CSS counter 画在 .cl::before 伪元素上——伪元素内容不进
-    innerText，复制按钮取 pre.innerText 不会被行号污染。跨多行的
-    token span 在行边界先闭合、下一行重新打开，保证每行 HTML 自洽。
+    跨多行的 token span 在行边界先闭合、下一行重新打开，保证每行 HTML 自洽。
+    行号由独立列渲染，不进入 pre.innerText，复制代码时不会带上行号。
     """
     hl = hl.rstrip("\n")
     if not hl:
@@ -267,12 +327,16 @@ def render_blocks_html(blocks: list[Block]) -> dict[int, str]:
             out[i] = f'<pre class="plain"><code>{htmllib.escape(b.body)}</code></pre>'
         else:
             label = htmllib.escape(b.lang)
+            line_count = max(1, len(b.body.rstrip("\n").split("\n")))
+            numbers = "".join(f'<span>{n}</span>' for n in range(1, line_count + 1))
             out[i] = (
                 f'<div class="codeblock">'
                 f'<div class="cb-head"><span class="cb-lang">{label}</span>'
                 f'<button class="copy" type="button" onclick="copyCode(this)">复制</button></div>'
+                f'<div class="cb-scroll">'
+                f'<div class="line-numbers" aria-hidden="true">{numbers}</div>'
                 f'<pre class="hl-pre"><code class="hl">{wrap_code_lines(highlight_code(b.lang, b.body))}</code></pre>'
-                f"</div>"
+                f'</div></div>'
             )
     return out
 
@@ -336,23 +400,70 @@ BACKTOP_JS = """
 (function () {
   var btn = document.querySelector('.backtop');
   if (!btn) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function toggle() { btn.classList.toggle('show', window.scrollY > 400); }
   window.addEventListener('scroll', toggle, { passive: true });
   toggle();
   btn.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
 })();
 """
+
+COPY_JS = """
+function copyCode(btn) {
+  var pre = btn.closest('.codeblock').querySelector('pre');
+  var original = btn.textContent;
+  function show(text) {
+    btn.textContent = text;
+    setTimeout(function () { btn.textContent = original; }, 1800);
+  }
+  function fallback() {
+    var area = document.createElement('textarea');
+    area.value = pre.innerText;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    area.remove();
+    show(copied ? '已复制' : '复制失败，请手动选择');
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(pre.innerText).then(function () {
+      show('已复制');
+    }).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+"""
+
+
+def mermaid_assets(site_root: str, blocks: list[Block]) -> str:
+    if not any(block.is_mermaid for block in blocks):
+        return ""
+    return f"""<script defer src="{site_root}/assets/mermaid.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {{
+  if (!window.mermaid) return;
+  mermaid.initialize({{ startOnLoad: false, securityLevel: 'loose', theme: 'default' }});
+  mermaid.run();
+}});
+</script>"""
 
 BACKTOP_BTN = ('<button class="backtop" type="button" '
                'aria-label="回到顶部" title="回到顶部">↑</button>')
 
 
 def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
-                  all_days=None, site_root: str = "..") -> str:
+                  all_days=None, site_root: str = "..",
+                  code_routes: dict[str, str] | None = None) -> str:
     """渲染一节课为完整 HTML 页面。"""
-    body, _blocks = render_body(md_text, nl2br=True)
+    body, blocks = render_body(md_text, nl2br=True)
+    body = rewrite_links(body, day=day, all_days=all_days or [day],
+                         code_routes=code_routes)
     toc = build_toc(body)
     title = f"Day {day.num} — {day.title}"
     e = htmllib.escape
@@ -420,18 +531,9 @@ def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
 
 {BACKTOP_BTN}
 
-<script src="{site_root}/assets/mermaid.min.js"></script>
+{mermaid_assets(site_root, blocks)}
 <script>
-if (window.mermaid) {{
-  mermaid.initialize({{ startOnLoad: true, securityLevel: 'loose', theme: 'default' }});
-}}
-function copyCode(btn) {{
-  var pre = btn.closest('.codeblock').querySelector('pre');
-  navigator.clipboard.writeText(pre.innerText).then(function () {{
-    var o = btn.textContent; btn.textContent = '已复制';
-    setTimeout(function () {{ btn.textContent = o; }}, 1500);
-  }});
-}}
+{COPY_JS}
 {SCROLLSPY_JS}
 {BACKTOP_JS}
 </script>
@@ -440,9 +542,13 @@ function copyCode(btn) {{
 """
 
 
-def render_subpage(md_text: str, *, title: str, day, site_root: str = "..") -> str:
+def render_subpage(md_text: str, *, title: str, day, site_root: str = "..",
+                   all_days=None, source_subdir: str = "",
+                   code_routes: dict[str, str] | None = None) -> str:
     """渲染练习 / 图解这类附属页面。"""
-    body, _blocks = render_body(md_text, nl2br=False)
+    body, blocks = render_body(md_text, nl2br=False)
+    body = rewrite_links(body, day=day, all_days=all_days or [day],
+                         source_subdir=source_subdir, code_routes=code_routes)
     e = htmllib.escape
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -460,9 +566,11 @@ def render_subpage(md_text: str, *, title: str, day, site_root: str = "..") -> s
 </header>
 <div class="lwrap"><main class="lbody">{body}</main></div>
 {BACKTOP_BTN}
-<script src="{site_root}/assets/mermaid.min.js"></script>
-<script>if (window.mermaid) {{ mermaid.initialize({{ startOnLoad: true, securityLevel: 'loose' }}); }}
-{BACKTOP_JS}</script>
+{mermaid_assets(site_root, blocks)}
+<script>
+{COPY_JS}
+{BACKTOP_JS}
+</script>
 </body>
 </html>
 """

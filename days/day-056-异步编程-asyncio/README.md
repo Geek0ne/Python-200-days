@@ -787,7 +787,7 @@ asyncio.run(main())
 
 两者都能并发，区别在「控制粒度」和「错误处理」：
 
-- **`gather(*coros)`**：一次性并发一批协程，按**输入顺序**返回结果列表；默认第一个异常就抛出（并取消其余），`return_exceptions=True` 则把异常当结果收集。适合「固定一组、要全部结果」的简单场景。
+- **`gather(*coros)`**：一次性并发一批协程，按**输入顺序**返回结果列表；默认首个异常会向上传播，但不会自动取消其他任务，`return_exceptions=True` 则把异常当结果收集。适合「固定一组、要全部结果」的简单场景。需要结构化取消时可用 `TaskGroup`。
 - **`create_task(coro)`**：创建即被调度（不必等到 await），返回一个 **Task 句柄**，可单独 `cancel()`、`add_done_callback()`、查 `done()`，再逐个 `await`。适合需要精细控制、动态任务、提前启动、部分取消的场景。
 
 本质上 gather ≈ 为每个协程 create_task 再统一等待。选择：批量同质任务、图省事 → gather；要掌控单个任务生命周期 → create_task。小例子（已验证，create_task 创建后即并发）：

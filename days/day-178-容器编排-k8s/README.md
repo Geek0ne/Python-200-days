@@ -127,7 +127,7 @@ cat service.yaml | kubectl apply -f -
 kubectl get service nginx-service
 
 # 删除
-service.yaml | kubectl delete -f -
+kubectl delete -f service.yaml
 EOF
 ```
 
