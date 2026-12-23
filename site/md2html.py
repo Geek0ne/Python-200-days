@@ -2,8 +2,8 @@
 """
 Markdown → HTML 渲染器（Python-200-days 静态站专用）
 
-为什么不手写解析器：150k 行的真实教材文档里有嵌套列表、表格、`<details>` 原始 HTML、
-以及 183 张 mermaid 图，手写必然漏。`markdown` + `pygments` 是成熟方案。
+为什么不手写解析器：200 课真实教材文档里有嵌套列表、表格、`<details>` 原始 HTML、
+以及 500+ 张 mermaid 图，手写必然漏。`markdown` + `pygments` 是成熟方案。
 
 本模块负责三件"通用库不管"的事：
   ① mermaid 代码块 → 可渲染的 <div class="mermaid">
@@ -441,6 +441,95 @@ function copyCode(btn) {
 """
 
 
+THEME_INIT_JS = """(function(){try{var t=localStorage.getItem('py200-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"""
+
+THEME_JS = """
+(function () {
+  var btn = document.querySelector('.theme-btn');
+  if (!btn) return;
+  function current() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  function paint(t) {
+    btn.textContent = t === 'dark' ? '☀️ 浅色' : '🌙 深色';
+    btn.setAttribute('aria-label', t === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+  }
+  function rerenderMermaid(t) {
+    if (!window.mermaid) return;
+    var nodes = document.querySelectorAll('.mermaid[data-src]');
+    if (!nodes.length) return;
+    nodes.forEach(function (el) {
+      el.removeAttribute('data-processed');
+      el.textContent = el.getAttribute('data-src');
+    });
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: t === 'dark' ? 'dark' : 'default' });
+    mermaid.run();
+  }
+  paint(current());
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('py200-theme', next); } catch (e) {}
+    paint(next);
+    rerenderMermaid(next);
+  });
+})();
+"""
+
+DONE_JS = """
+(function () {
+  var btn = document.querySelector('.done-btn');
+  if (!btn) return;
+  var num = Number(btn.getAttribute('data-day'));
+  function load() {
+    try {
+      var raw = localStorage.getItem('py200-done');
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function save(arr) {
+    try { localStorage.setItem('py200-done', JSON.stringify(arr)); } catch (e) {}
+  }
+  function paint(done) {
+    btn.classList.toggle('is-done', done);
+    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    btn.textContent = done ? '✓ 已学完' : '标记为已学';
+  }
+  var list = load();
+  paint(list.indexOf(num) !== -1);
+  btn.addEventListener('click', function () {
+    var arr = load();
+    var idx = arr.indexOf(num);
+    if (idx === -1) arr.push(num);
+    else arr.splice(idx, 1);
+    arr.sort(function (a, b) { return a - b; });
+    save(arr);
+    paint(idx === -1);
+  });
+})();
+"""
+
+KEYS_JS = """
+(function () {
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (e.key === 'ArrowLeft') {
+      var prev = document.querySelector('a.nav-prev');
+      if (prev) location.href = prev.getAttribute('href');
+    } else if (e.key === 'ArrowRight') {
+      var next = document.querySelector('a.nav-next');
+      if (next) location.href = next.getAttribute('href');
+    }
+  });
+})();
+"""
+
+
 def mermaid_assets(site_root: str, blocks: list[Block]) -> str:
     if not any(block.is_mermaid for block in blocks):
         return ""
@@ -448,25 +537,45 @@ def mermaid_assets(site_root: str, blocks: list[Block]) -> str:
 <script>
 window.addEventListener('DOMContentLoaded', function () {{
   if (!window.mermaid) return;
-  mermaid.initialize({{ startOnLoad: false, securityLevel: 'loose', theme: 'default' }});
+  document.querySelectorAll('.mermaid').forEach(function (el) {{
+    if (!el.hasAttribute('data-src')) el.setAttribute('data-src', el.textContent);
+  }});
+  var attr = document.documentElement.getAttribute('data-theme');
+  var isDark = attr ? attr === 'dark' : !(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  mermaid.initialize({{ startOnLoad: false, securityLevel: 'strict', theme: isDark ? 'dark' : 'default' }});
   mermaid.run();
 }});
 </script>"""
+
 
 BACKTOP_BTN = ('<button class="backtop" type="button" '
                'aria-label="回到顶部" title="回到顶部">↑</button>')
 
 
+def _rewrite_note_links(html_text: str, notes_routes: dict[str, str] | None) -> str:
+    if not notes_routes:
+        return html_text
+    for orig, target in notes_routes.items():
+        html_text = html_text.replace(f'href="notes/{orig}"', f'href="{target}"')
+        html_text = html_text.replace(f'href="./notes/{orig}"', f'href="{target}"')
+    return html_text
+
+
 def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
                   all_days=None, site_root: str = "..",
-                  code_routes: dict[str, str] | None = None) -> str:
+                  code_routes: dict[str, str] | None = None,
+                  notes_routes: dict[str, str] | None = None,
+                  site_url: str = "https://python.geek0ne.com") -> str:
     """渲染一节课为完整 HTML 页面。"""
     body, blocks = render_body(md_text, nl2br=True)
     body = rewrite_links(body, day=day, all_days=all_days or [day],
                          code_routes=code_routes)
+    body = _rewrite_note_links(body, notes_routes)
     toc = build_toc(body)
     title = f"Day {day.num} — {day.title}"
     e = htmllib.escape
+    desc = f"Python 200 天第 {day.num} 课：{day.title}（{day.phase_name}），含原理笔记、可运行代码、图解与练习清单。"
+    canonical = f"{site_url.rstrip('/')}/{day.url_slug}/"
 
     nav_items = []
     if prev_day:
@@ -489,6 +598,9 @@ def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
         extras.append('<a class="pill-link" href="exercises.html">✍️ 练习与清单</a>')
     if day.has_diagrams:
         extras.append('<a class="pill-link" href="diagrams.html">🗺️ 图解</a>')
+    day_notes = getattr(day, "notes", None) or []
+    for href, label in day_notes:
+        extras.append(f'<a class="pill-link" href="{e(href, quote=True)}">📝 {e(label)}</a>')
 
     raw_link = f'<a class="pill-link" href="https://github.com/Geek0ne/Python-200-days/tree/main/days/{day.slug}" rel="noopener">📁 GitHub 源文件</a>'
 
@@ -498,6 +610,15 @@ def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
+<meta name="description" content="{e(desc, quote=True)}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{e(title, quote=True)}">
+<meta property="og:description" content="{e(desc, quote=True)}">
+<meta property="og:url" content="{e(canonical, quote=True)}">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="{e(canonical, quote=True)}">
+<link rel="icon" type="image/svg+xml" href="{site_root}/assets/favicon.svg">
+<script>{THEME_INIT_JS}</script>
 <link rel="stylesheet" href="{site_root}/assets/style.css">
 <link rel="stylesheet" href="{site_root}/assets/lesson.css">
 </head>
@@ -505,7 +626,13 @@ def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
 <a class="skip" href="#content">跳到正文</a>
 
 <header class="lhead">
-  <a class="back" href="{site_root}/index.html">← 返回总目录</a>
+  <div class="lhead-top">
+    <a class="back" href="{site_root}/index.html">← 返回总目录</a>
+    <div class="head-actions">
+      <button class="done-btn" type="button" data-day="{day.num}" aria-pressed="false">标记为已学</button>
+      <button class="theme-btn" type="button">☀️ 浅色</button>
+    </div>
+  </div>
   <h1>{e(title)}</h1>
   <div class="lmeta">
     <span class="badge">{e(day.phase_name)}</span>
@@ -525,9 +652,10 @@ def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
   </main>
 </div>
 
-<nav class="pager">
+<nav class="pager" aria-label="课程翻页">
   {''.join(nav_items)}
 </nav>
+<p class="kbd-hint">提示：可使用键盘 ← / → 切换上下课</p>
 
 {BACKTOP_BTN}
 
@@ -536,6 +664,9 @@ def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
 {COPY_JS}
 {SCROLLSPY_JS}
 {BACKTOP_JS}
+{THEME_JS}
+{DONE_JS}
+{KEYS_JS}
 </script>
 </body>
 </html>
@@ -544,11 +675,13 @@ def render_lesson(md_text: str, *, day, prev_day=None, next_day=None,
 
 def render_subpage(md_text: str, *, title: str, day, site_root: str = "..",
                    all_days=None, source_subdir: str = "",
-                   code_routes: dict[str, str] | None = None) -> str:
-    """渲染练习 / 图解这类附属页面。"""
+                   code_routes: dict[str, str] | None = None,
+                   notes_routes: dict[str, str] | None = None) -> str:
+    """渲染练习 / 图解 / 补充笔记这类附属页面。"""
     body, blocks = render_body(md_text, nl2br=False)
     body = rewrite_links(body, day=day, all_days=all_days or [day],
                          source_subdir=source_subdir, code_routes=code_routes)
+    body = _rewrite_note_links(body, notes_routes)
     e = htmllib.escape
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -556,12 +689,19 @@ def render_subpage(md_text: str, *, title: str, day, site_root: str = "..",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
+<link rel="icon" type="image/svg+xml" href="{site_root}/assets/favicon.svg">
+<script>{THEME_INIT_JS}</script>
 <link rel="stylesheet" href="{site_root}/assets/style.css">
 <link rel="stylesheet" href="{site_root}/assets/lesson.css">
 </head>
 <body class="lesson">
 <header class="lhead">
-  <a class="back" href="index.html">← 返回 Day {day.num} 正文</a>
+  <div class="lhead-top">
+    <a class="back" href="index.html">← 返回 Day {day.num} 正文</a>
+    <div class="head-actions">
+      <button class="theme-btn" type="button">☀️ 浅色</button>
+    </div>
+  </div>
   <h1>{e(title)}</h1>
 </header>
 <div class="lwrap"><main class="lbody">{body}</main></div>
@@ -570,6 +710,7 @@ def render_subpage(md_text: str, *, title: str, day, site_root: str = "..",
 <script>
 {COPY_JS}
 {BACKTOP_JS}
+{THEME_JS}
 </script>
 </body>
 </html>

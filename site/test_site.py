@@ -105,8 +105,45 @@ class RendererTests(unittest.TestCase):
             self.assertTrue((out / ".nojekyll").is_file())
             self.assertTrue((out / "day-001" / "code" / "index.html").is_file())
             self.assertTrue((out / "day-001" / "code" / "nested" / "index.html").is_file())
+            self.assertTrue((out / "assets" / "favicon.svg").is_file())
+            self.assertTrue((out / "robots.txt").is_file())
+            self.assertTrue((out / "sitemap.xml").is_file())
+            self.assertTrue((out / "search-index.json").is_file())
             page = (out / "day-001" / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="code/nested/main.py"', page)
+            self.assertIn('property="og:title"', page)
+            self.assertIn('py200-done', page)
+            self.assertIn('ArrowRight', page)
+
+    def test_mermaid_uses_strict_security_and_dynamic_theme(self):
+        d1 = day(1, "day-001-基础")
+        diagram = md2html.render_lesson(
+            "~~~mermaid\ngraph TD\nA-->B\n~~~\n", day=d1, all_days=[d1]
+        )
+        self.assertIn("securityLevel: 'strict'", diagram)
+        self.assertNotIn("securityLevel: 'loose'", diagram)
+        self.assertIn("isDark ? 'dark' : 'default'", diagram)
+
+    def test_build_renders_notes_subpages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            out = Path(tmp) / "out"
+            lesson = repo / "days" / "day-023-装饰器入门"
+            (lesson / "notes").mkdir(parents=True)
+            (repo / "README.md").write_text("# Python 200 天\n", encoding="utf-8")
+            (lesson / "README.md").write_text(
+                "# Day 023 — 装饰器入门\n\n## 核心概念\n\n见 [避坑](notes/traps.md)\n",
+                encoding="utf-8",
+            )
+            (lesson / "notes" / "traps.md").write_text("# 常见陷阱\n\n内容\n", encoding="utf-8")
+
+            build.build(repo, out)
+
+            self.assertTrue((out / "day-023" / "notes-traps.html").is_file())
+            page = (out / "day-023" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="notes-traps.html"', page)
+            idx = (out / "search-index.json").read_text(encoding="utf-8")
+            self.assertIn("核心概念", idx)
 
 
 if __name__ == "__main__":

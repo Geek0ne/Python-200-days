@@ -54,6 +54,8 @@ class Day:
     code_files: int = 0
     phase: int = 0
     phase_name: str = ""
+    notes: list[tuple[str, str]] = field(default_factory=list)
+    headings: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -122,6 +124,16 @@ def parse_day(day_dir: Path) -> Day | None:
             t = re.sub(r"^Day\s*\d+\s*[—–\-:：]\s*", "", t)
             title = t.strip()
 
+    headings: list[str] = []
+    readme_lines = 0
+    if readme.exists():
+        readme_text = readme.read_text(encoding="utf-8")
+        readme_lines = len(readme_text.splitlines())
+        for hm in re.finditer(r"^#{2,3}\s+(.+?)\s*$", readme_text, re.M):
+            cleaned = re.sub(r"[`*_]", "", hm.group(1)).strip()
+            if cleaned and cleaned not in headings:
+                headings.append(cleaned)
+
     code_dir = day_dir / "code"
     code_files = len([p for p in code_dir.rglob("*")
                       if p.is_file() and "__pycache__" not in p.parts
@@ -130,15 +142,13 @@ def parse_day(day_dir: Path) -> Day | None:
         num=num,
         slug=day_dir.name,
         title=title,
-        # URL 用纯 day 编号：唯一、简短、可读。
-        # ⚠️ 不要用目录名做 slug——中文会被剥掉（day-170-定时任务 → day-170-），
-        #    既难看又可能撞名（多个课只剩编号相同）。
         url_slug=f"day-{num:03d}",
         has_code=code_files > 0,
         has_exercises=(day_dir / "exercises" / "checklist.md").exists(),
         has_diagrams=(day_dir / "diagrams" / "README.md").exists(),
-        readme_lines=len(readme.read_text(encoding="utf-8").splitlines()) if readme.exists() else 0,
+        readme_lines=readme_lines,
         code_files=code_files,
+        headings=headings[:40],
     )
 
 
@@ -150,7 +160,7 @@ def load_days(days_root: Path) -> list[Day]:
     return out
 
 
-def load_progress(repo: Path, days: list[Day]) -> dict:
+def load_progress(repo: Path, days: list[Day], info: dict | None = None) -> dict:
     p = repo / "progress.json"
     data: dict = {}
     if p.exists():
@@ -160,12 +170,16 @@ def load_progress(repo: Path, days: list[Day]) -> dict:
             data = {}
     current = int(data.get("current_day") or (days[-1].num if days else 0))
     total = int(data.get("total_days") or 200)
+    last_updated = data.get("last_updated", "") or (info.get("last_date", "") if info else "")
+    total_commits = data.get("total_commits")
+    if total_commits is None and info and info.get("commits"):
+        total_commits = info["commits"]
     return {
         "current_day": current,
         "total_days": total,
         "phase": data.get("phase", ""),
-        "last_updated": data.get("last_updated", ""),
-        "total_commits": data.get("total_commits"),
+        "last_updated": last_updated,
+        "total_commits": total_commits,
         "total_files": data.get("total_files"),
         "total_lines": data.get("total_code_lines"),
     }
@@ -180,10 +194,17 @@ def git_info(repo: Path) -> dict:
             return ""
     remote = run(["remote", "get-url", "origin"])
     m = re.search(r"github\.com[:/]([^/]+)/([^/\s]+?)(?:\.git)?$", remote)
+    commits = None
+    if run(["rev-parse", "--is-shallow-repository"]) == "false":
+        raw = run(["rev-list", "--count", "HEAD"])
+        if raw.isdigit():
+            commits = int(raw)
     return {
         "owner": m.group(1) if m else "",
         "repo": m.group(2) if m else "",
         "head": run(["rev-parse", "--short", "HEAD"]),
+        "last_date": run(["log", "-1", "--format=%cs"]),
+        "commits": commits,
     }
 
 
@@ -329,32 +350,53 @@ def render_index_html(days: list[Day], phases: list[Phase], prog: dict, info: di
         )
 
     repo_url = f"https://github.com/{info['owner']}/{info['repo']}" if info.get("owner") else "#"
-    phase_name = prog.get("phase") or "—"
+    phase_name = prog.get("phase") or ("已全部完成" if done >= total and total else "—")
+    site_url = f"https://{CUSTOM_DOMAIN}/"
+    meta_desc = f"200 天 Python 从入门到生产实践的完整教程，{done} 天已交付，含可运行代码、Mermaid 图解与练习清单。"
 
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python 200 天 · {e(prog.get('phase') or '学习教程')}</title>
-<meta name="description" content="200 天 Python 从入门到生产实践的完整教程，{done} 天已完成，含可运行代码、图解与练习。">
+<title>Python 200 天 · {e(phase_name)}</title>
+<meta name="description" content="{e(meta_desc, quote=True)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Python 200 天 · 从零基础到生产实践">
+<meta property="og:description" content="{e(meta_desc, quote=True)}">
+<meta property="og:url" content="{e(site_url, quote=True)}">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="{e(site_url, quote=True)}">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>{md2html.THEME_INIT_JS}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <h1>Python 200 天</h1>
-  <p class="sub">从语法基础到生产级实战 —— 每天一课，每课都有真机跑过的代码、图解与练习。</p>
+  <div class="hero-top">
+    <div>
+      <h1>Python 200 天</h1>
+      <p class="sub">从语法基础到生产级实战 —— 每天一课，每课都有真机跑过的代码、图解与练习。</p>
+    </div>
+    <button class="theme-btn" type="button">☀️ 浅色</button>
+  </div>
   <div class="badges">{''.join(badges)}</div>
   <div class="bar"><i style="width:{pct:.2f}%"></i></div>
-  <p class="sub" style="margin:0">已完成 <b>{done}</b> / {total} 天（{pct:.1f}%）· 当前阶段：{e(phase_name)}</p>
+  <p class="sub" style="margin:0">教材交付 <b>{done}</b> / {total} 天（{pct:.1f}%）· 状态：{e(phase_name)}</p>
 </header>
+
+<div class="my-prog" id="my-prog">
+  <span>我的学习进度：<b id="my-done">0</b> / {total} 天（<span id="my-pct">0.0%</span>）</span>
+  <div class="bar"><i id="my-bar" style="width:0%"></i></div>
+  <button type="button" id="my-reset" title="清空本地学习记录">重置</button>
+</div>
 
 <div class="stats">{stat_html}</div>
 
 <h2>全部课程 <span class="muted">按阶段分组</span></h2>
-<input id="q" type="search" placeholder="输入天数或主题过滤，例如 170、监控、fabric…" autocomplete="off">
+<input id="q" type="search" placeholder="输入天数、主题或知识点过滤，例如 170、装饰器、JWT、Docker…" autocomplete="off">
 <p id="count"></p>
 {''.join(ph_html)}
 
@@ -363,7 +405,7 @@ def render_index_html(days: list[Day], phases: list[Phase], prog: dict, info: di
   <span>·</span>
   <a href="{repo_url}" rel="noopener">GitHub 源码仓库</a>
   <span>·</span>
-  <span>课程正文见各日 README（本版暂为索引页）</span>
+  <span>全部课程正文、代码、图解与练习清单均已构建</span>
 </footer>
 
 </div>
@@ -372,24 +414,83 @@ def render_index_html(days: list[Day], phases: list[Phase], prog: dict, info: di
   var q = document.getElementById('q');
   var count = document.getElementById('count');
   var items = [].slice.call(document.querySelectorAll('.days li[data-t]'));
+  var indexMap = {{}};
+
   function apply() {{
     var v = q.value.trim().toLowerCase();
     var hit = 0;
     items.forEach(function (li) {{
-      var show = !v || li.dataset.t.indexOf(v) !== -1;
+      var hay = li.dataset.t + ' ' + (indexMap[li.dataset.d] || '');
+      var show = !v || hay.indexOf(v) !== -1;
       li.style.display = show ? '' : 'none';
       if (show) hit++;
     }});
-    // 命中为 0 的阶段自动折叠，避免大片空白
     [].slice.call(document.querySelectorAll('details.phase')).forEach(function (d) {{
       var vis = [].slice.call(d.querySelectorAll('.days li[data-t]'))
         .some(function (li) {{ return li.style.display !== 'none'; }});
       d.style.display = (v && !vis) ? 'none' : '';
+      if (v && vis) d.open = true;
     }});
     count.textContent = v ? ('匹配 ' + hit + ' 门课程') : ('共 ' + items.length + ' 门课程');
   }}
   q.addEventListener('input', apply);
   apply();
+
+  fetch('search-index.json').then(function (r) {{ return r.ok ? r.json() : []; }}).then(function (rows) {{
+    rows.forEach(function (row) {{
+      indexMap[String(row.num)] = (row.headings || []).join(' ').toLowerCase();
+    }});
+    if (q.value.trim()) apply();
+  }}).catch(function () {{}});
+
+  // 本地学习进度（localStorage）
+  var totalDays = {total};
+  function loadDone() {{
+    try {{
+      var raw = localStorage.getItem('py200-done');
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    }} catch (e) {{ return []; }}
+  }}
+  function renderDone() {{
+    var arr = loadDone();
+    var set = {{}};
+    arr.forEach(function (n) {{ set[String(n)] = true; }});
+    var doneCount = 0;
+    items.forEach(function (li) {{
+      var ok = !!set[li.dataset.d];
+      li.classList.toggle('is-done', ok);
+      if (ok) doneCount++;
+    }});
+    var pct = totalDays ? (doneCount / totalDays * 100) : 0;
+    document.getElementById('my-done').textContent = String(doneCount);
+    document.getElementById('my-pct').textContent = pct.toFixed(1) + '%';
+    document.getElementById('my-bar').style.width = pct.toFixed(2) + '%';
+  }}
+  document.getElementById('my-reset').addEventListener('click', function () {{
+    if (!confirm('确定清空本地已学标记？')) return;
+    try {{ localStorage.removeItem('py200-done'); }} catch (e) {{}}
+    renderDone();
+  }});
+  renderDone();
+
+  // 手动主题切换
+  var btn = document.querySelector('.theme-btn');
+  function currentTheme() {{
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }}
+  function paintTheme(t) {{
+    btn.textContent = t === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  }}
+  paintTheme(currentTheme());
+  btn.addEventListener('click', function () {{
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {{ localStorage.setItem('py200-theme', next); }} catch (e) {{}}
+    paintTheme(next);
+  }});
 }})();
 </script>
 </body>
@@ -510,6 +611,24 @@ def build_lessons(repo: Path, out: Path, days: list[Day]) -> dict:
                         f'<ul class="days">{"".join(rows)}</ul></div></body></html>',
                         encoding="utf-8")
 
+        # 附加笔记页：notes/*.md（如 Day 023–027）
+        notes_dir = src / "notes"
+        notes_routes: dict[str, str] = {}
+        notes_entries: list[tuple[str, str, Path]] = []
+        if notes_dir.is_dir():
+            used_notes: set[str] = set()
+            for nf in sorted(notes_dir.glob("*.md")):
+                safe = ascii_name(nf.stem, used_notes)
+                out_name = f"notes-{safe}.html"
+                notes_routes[nf.name] = out_name
+                ntitle = nf.stem.replace("-", " ").strip()
+                ntext = nf.read_text(encoding="utf-8")
+                nh1 = H1.search(ntext)
+                if nh1:
+                    ntitle = nh1.group(1).strip()
+                day.notes.append((out_name, f"笔记：{ntitle}"))
+                notes_entries.append((out_name, ntitle, nf))
+
         # 正文
         readme = src / "README.md"
         if readme.exists():
@@ -519,6 +638,8 @@ def build_lessons(repo: Path, out: Path, days: list[Day]) -> dict:
                 page = md2html.render_lesson(
                     md, day=day, prev_day=prev_day, next_day=next_day,
                     all_days=ordered, site_root="..", code_routes=code_routes,
+                    notes_routes=notes_routes,
+                    site_url=f"https://{CUSTOM_DOMAIN}",
                 )
                 (dst / "index.html").write_text(page, encoding="utf-8")
                 stats["pages"] += 1
@@ -536,25 +657,49 @@ def build_lessons(repo: Path, out: Path, days: list[Day]) -> dict:
                     md2html.render_subpage(
                         p.read_text(encoding="utf-8"),
                         title=f"Day {day.num} · {title}", day=day,
-                        all_days=ordered, source_subdir=sub, code_routes=code_routes,
+                        all_days=ordered, source_subdir=sub,
+                        code_routes=code_routes, notes_routes=notes_routes,
                     ),
                     encoding="utf-8")
                 stats["subpages"] += 1
             except Exception as e:
                 stats["errors"].append(f"{day.slug}/{sub} 渲染失败: {type(e).__name__}: {e}")
 
+        for out_name, ntitle, nf in notes_entries:
+            try:
+                (dst / out_name).write_text(
+                    md2html.render_subpage(
+                        nf.read_text(encoding="utf-8"),
+                        title=f"Day {day.num} · {ntitle}", day=day,
+                        all_days=ordered, source_subdir="notes",
+                        code_routes=code_routes, notes_routes=notes_routes,
+                    ),
+                    encoding="utf-8")
+                stats["subpages"] += 1
+            except Exception as e:
+                stats["errors"].append(f"{day.slug}/notes/{nf.name} 渲染失败: {type(e).__name__}: {e}")
+
     return stats
+
+
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0d1117"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#30363d" stroke-width="2"/>
+  <text x="32" y="41" text-anchor="middle" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#58a6ff">Py</text>
+</svg>
+"""
 
 
 def build(repo: Path, out: Path) -> dict:
     days = load_days(repo / "days")
     phases = parse_phases(repo / "README.md")
     assign_phases(days, phases)
-    prog = load_progress(repo, days)
     info = git_info(repo)
+    prog = load_progress(repo, days, info)
 
     (out / "assets").mkdir(parents=True, exist_ok=True)
     (out / "assets" / "style.css").write_text(CSS, encoding="utf-8")
+    (out / "assets" / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
 
     # 静态资源：课程页样式 + 本地 mermaid（不依赖 CDN）
     src_assets = Path(__file__).resolve().parent / "assets"
@@ -575,11 +720,33 @@ def build(repo: Path, out: Path) -> dict:
 
     (out / "index.html").write_text(render_index_html(days, phases, prog, info), encoding="utf-8")
 
-    # 自定义域名：必须由构建器生成。
-    # 教训：CNAME 若只手动加在 gh-pages 上，每天发布时的 `rm -rf *` 会把它删掉，
-    # 导致 Pages 绑定丢失、域名 404（2026-10-02 实测）。放进 dist 才能随发布一起走。
     out.joinpath("CNAME").write_text(CUSTOM_DOMAIN + "\n", encoding="utf-8")
     out.joinpath(".nojekyll").touch()
+
+    site_url = f"https://{CUSTOM_DOMAIN}"
+    out.joinpath("robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+    lastmod = prog.get("last_updated") or ""
+    urls = [f"{site_url}/"] + [f"{site_url}/{d.url_slug}/" for d in days]
+    sm_lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        lm = f"<lastmod>{html.escape(lastmod)}</lastmod>" if lastmod else ""
+        sm_lines.append(f"  <url><loc>{html.escape(u)}</loc>{lm}</url>")
+    sm_lines.append("</urlset>\n")
+    out.joinpath("sitemap.xml").write_text("\n".join(sm_lines), encoding="utf-8")
+
+    search_index = [
+        {"num": d.num, "title": d.title, "phase": d.phase_name, "headings": d.headings}
+        for d in days
+    ]
+    out.joinpath("search-index.json").write_text(
+        json.dumps(search_index, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
 
     # 便于机器读取的清单
     manifest = {
@@ -588,7 +755,8 @@ def build(repo: Path, out: Path) -> dict:
         "phase": prog.get("phase", ""),
         "days": [
             {"num": d.num, "title": d.title, "slug": d.slug,
-             "code": d.has_code, "exercises": d.has_exercises, "diagrams": d.has_diagrams}
+             "code": d.has_code, "exercises": d.has_exercises,
+             "diagrams": d.has_diagrams, "notes": len(d.notes)}
             for d in days
         ],
     }
