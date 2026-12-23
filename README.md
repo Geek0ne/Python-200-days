@@ -42,7 +42,7 @@
 
 ### 📦 每课四件套 · 缺一不可
 
-每天目录统一交付四件：**笔记**（`README.md`）、**可运行代码**（`code/`）、**图解**（`diagrams/`）、**练习与清单**（`exercises/checklist.md`）。笔记讲原理、代码真机验证、图解建立直觉、清单闭环验收 —— 200 课四件套完整度 **200/200**，累计 772 个代码文件、528 张 mermaid 图。
+每天目录统一交付四件：**笔记**（`README.md`）、**可运行代码**（`code/`）、**图解**（`diagrams/`）、**练习与清单**（`exercises/checklist.md`）。笔记讲原理、代码真机验证、图解建立直觉、清单闭环验收 —— 200 课四件套完整度 **200/200**，累计 772 个代码文件、532 张 mermaid 图。
 
 ### 🔬 真机实测 · 连翻车也复盘
 
@@ -77,8 +77,8 @@
 |:----|:----:|
 | 📅 已完成天数 | **200 天** |
 | 📝 总提交次数 | ![Commits](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Geek0ne/Python-200-days/badges/commits.json) |
-| 📄 总代码行数 | **209,836 行** |
-| 📂 总文件数 | **1,462 个** |
+| 📄 总代码行数 | **210,301 行** |
+| 📂 总文件数 | **1,472 个** |
 | 🏗️ 当前阶段 | **Phase 12 — 综合实战**（✅ 已完成，Day 200/200） |
 
 > 统计口径：Git 跟踪文件；代码行数仅计 `.py`，按换行符计。教材交付进度不等于读者练习完成。
@@ -369,9 +369,11 @@
 │   ├── day-002-变量与数据类型/
 │   ├── ...
 │   └── day-200-持续成长路径/
+├── 📦 requirements/            # 按方向分组的依赖清单（web / data / ai / crawler / security / devops）
 ├── 🌐 site/                    # 在线学习站：构建脚本与静态资源（build.py / md2html.py）
+├── 🔧 scripts/                 # 统计校验与离线自测脚本
 ├── 📁 docs/                    # 补充文档与 README 展示图
-├── ⚙️ .github/                 # CI、Pages 部署工作流与打卡 Issue 模板
+├── ⚙️ .github/                 # CI、Pages 部署工作流与 Issue 模板
 ├── 📄 ROADMAP.md               # 完整学习路线图
 ├── 📄 CONTRIBUTING.md          # 贡献指南
 ├── 📄 .gitignore
@@ -383,8 +385,12 @@
 ## 🚀 快速开始
 
 ```bash
-# 克隆仓库
+# 克隆仓库（任选其一）
+# HTTPS（推荐，无需配置 SSH Key）
+git clone https://github.com/Geek0ne/Python-200-days.git
+# SSH
 git clone git@github.com:Geek0ne/Python-200-days.git
+
 cd Python-200-days
 
 # 进入某一天的学习目录
@@ -393,11 +399,14 @@ cd days/day-160-日志安全分析
 # 运行示例代码（多数脚本支持 --self-test 离线自检）
 python3 code/01-log-parser.py --self-test
 
+# 若学习需要第三方库的章节，可按方向安装依赖
+# pip install -r requirements/web.txt   （完整说明见 requirements/README.md）
+
 # 查看路线图
 cat ROADMAP.md
 ```
 
-多数脚本支持 `--self-test` **离线自测**：不联网、不启动真实服务，克隆后即可跑内置断言（练习清单中也会标明哪些实验可离线自测）；CI 另在 Python 3.12 上做全量语法编译，保证代码无语法坑。
+多数脚本支持 `--self-test` **离线自测**：不联网、不启动真实服务，克隆后即可跑内置断言（练习清单中也会标明哪些实验可离线自测）；CI 另在 Python 3.12 上做全量语法编译与纯标准库脚本离线自测，保证代码无语法坑。
 
 ---
 
@@ -410,6 +419,18 @@ cat ROADMAP.md
 5. **笔记同步** — 代码 + 注释 + 文档三位一体
 6. **螺旋递进** — 项目阶段先速览工具（Day 076–090），深入阶段再系统精讲（如 NumPy：Day 079 速览 → Day 101 精讲），重复是刻意设计
 7. **合规底线** — 安全章只对本机/授权目标做只读探测与离线分析（Day 161 范围门禁），爬虫章含 robots 解析与礼貌爬虫（Day 142）：教技术，也教边界
+
+### 🧭 速成路径切片（按目标跳读）
+
+如果你不想从头按顺序跟完 200 天，可以按目标切入对应章节：
+
+| 目标方向 | 建议路径 | 对应依赖 |
+|:---------|:---------|:---------|
+| 零基础入门 & 自动化脚本 | Day 001–017 → Day 026–027 → Day 030 → Day 061–064 | 主要是标准库 |
+| Web 后端开发 | Day 031–043 → Day 056–057 → Day 065–073 | `requirements/web.txt` |
+| 数据分析与 AI 入门 | Day 079–081 → Day 101–125 | `requirements/data.txt` / `ai.txt` |
+| 爬虫与反爬对抗 | Day 056–057 → Day 064 → Day 126–145 → Day 191–195 | `requirements/crawler.txt` |
+| 网络安全与自动化运维 | Day 093–094 → Day 146–165 → Day 166–190 | `requirements/security.txt` / `devops.txt` |
 
 ---
 
@@ -476,7 +497,7 @@ cat ROADMAP.md
 
 ## 📄 许可
 
-MIT License
+[MIT License](LICENSE)
 
 ---
 
