@@ -879,3 +879,8 @@ for c in [0j, -1+0j, -0.5+0.5j, 0.5+0.5j, 1+1j]:
 - [IEEE 754 标准详解](https://en.wikipedia.org/wiki/IEEE_754)
 - [What Every Computer Scientist Should Know About Floating-Point Arithmetic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
 - [Python 位运算技巧](https://wiki.python.org/moin/BitwiseOperators)
+
+---
+
+<!-- py200-nav -->
+[← Day 003](../day-003-字符串深入/README.md) · [总目录](../../README.md) · [Day 005 →](../day-005-布尔值与条件判断/README.md) · [在线阅读](https://python.geek0ne.com/day-004/)

@@ -583,3 +583,8 @@ Seaborn 帮你做了哪些"Matplotlib 要手写一大堆"的事（严格说不�
 一句话总结：**Matplotlib 给你"画笔和画布"，Seaborn 给你"统计图表模板"**；探索数据、画统计图用 Seaborn 更快更美，需要极致定制或特殊图型时再落到 Matplotlib。
 
 💡 提示：因为 Seaborn 返回的就是 Matplotlib 的 Axes，两者可以无缝混用——先 `sns.xxx()` 画主体，再用返回的 `ax` 做 Matplotlib 级别的精修，是实践中最常见的组合。
+
+---
+
+<!-- py200-nav -->
+[← Day 080](../day-080-pandas-数据分析/README.md) · [总目录](../../README.md) · [Day 082 →](../day-082-fabric-paramiko-远程服务器自动化/README.md) · [在线阅读](https://python.geek0ne.com/day-081/)

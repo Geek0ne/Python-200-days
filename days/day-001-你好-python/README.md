@@ -465,3 +465,8 @@ C 语言里一个「裸」整数只占 4 字节，但 Python 中**一切皆对�
 ---
 
 > **今日金句：** "Talk is cheap. Show me the code." — Linus Torvalds
+
+---
+
+<!-- py200-nav -->
+[总目录](../../README.md) · [Day 002 →](../day-002-变量与数据类型/README.md) · [在线阅读](https://python.geek0ne.com/day-001/)

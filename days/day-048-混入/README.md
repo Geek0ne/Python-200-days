@@ -756,3 +756,8 @@ True
 | **协作式继承** | `super().__init__(**kwargs)` 确保所有类都被初始化 |
 | **Mixin 命名** | 通常以 `Mixin` 结尾，表明是辅助类 |
 | **Mixin vs 组合** | Mixin 是"能做某事"（has-capability），组合是"有一个"（has-a） |
+
+---
+
+<!-- py200-nav -->
+[← Day 047](../day-047-描述符/README.md) · [总目录](../../README.md) · [Day 049 →](../day-049-抽象基类/README.md) · [在线阅读](https://python.geek0ne.com/day-048/)

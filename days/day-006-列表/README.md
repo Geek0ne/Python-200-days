@@ -750,3 +750,8 @@ deque([2, 3, 4])
 ```
 
 💡 提示：deque 的代价是随机访问变慢（`dq[i]` 是 O(n)），所以「频繁两头增删」用 deque，「频繁按索引读取」用 list，按需选择。
+
+---
+
+<!-- py200-nav -->
+[← Day 005](../day-005-布尔值与条件判断/README.md) · [总目录](../../README.md) · [Day 007 →](../day-007-元组/README.md) · [在线阅读](https://python.geek0ne.com/day-006/)

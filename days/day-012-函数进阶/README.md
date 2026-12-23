@@ -1170,3 +1170,8 @@ print(build_report(
 - **完整类型注解**：`str`、`dict[str, Any]` 等让 IDE 能补全、让 mypy 能静态检查，弥补注解"不强制"的不足。
 
 💡 提示：参数顺序严格遵循"普通位置参数 → `*args` → 仅限关键字参数 → `**kwargs`"。这不是随意排列，而是 Python 参数解析机制（先位置后名称、`**kwargs` 兜底在最后）的必然要求。
+
+---
+
+<!-- py200-nav -->
+[← Day 011](../day-011-函数基础/README.md) · [总目录](../../README.md) · [Day 013 →](../day-013-作用域与命名空间/README.md) · [在线阅读](https://python.geek0ne.com/day-012/)

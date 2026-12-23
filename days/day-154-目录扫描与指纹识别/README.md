@@ -1490,3 +1490,8 @@ for f in days/day-154-目录扫描与指纹识别/code/*.py; do
 done
 # 每个脚本都必须以 SELF-TEST OK 结尾（退出码 0）
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 153](../day-153-端口扫描进阶/README.md) · [总目录](../../README.md) · [Day 155 →](../day-155-mitmproxy-中间人/README.md) · [在线阅读](https://python.geek0ne.com/day-154/)

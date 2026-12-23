@@ -602,3 +602,8 @@ print(sub(5, 2))
 - Python 官方文档：[装饰器](https://docs.python.org/3/glossary.html#term-decorator)
 - `functools.wraps` 源码分析
 - [Primer on Python Decorators](https://realpython.com/primer-on-python-decorators/)
+
+---
+
+<!-- py200-nav -->
+[← Day 022](../day-022-生成器/README.md) · [总目录](../../README.md) · [Day 024 →](../day-024-装饰器进阶/README.md) · [在线阅读](https://python.geek0ne.com/day-023/)

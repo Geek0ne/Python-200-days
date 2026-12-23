@@ -561,3 +561,8 @@ numpy 的杀手锏是「**同质数值数组 + 向量化**」：它把逐元素�
 - [Python 官方文档 - functools.lru_cache](https://docs.python.org/3/library/functools.html#functools.lru_cache)
 - [Python Speed Tips](https://wiki.python.org/moin/PythonSpeed/PerformanceTips)
 - [High Performance Python](https://www.oreilly.com/library/view/high-performance-python/9781492055013/)
+
+---
+
+<!-- py200-nav -->
+[← Day 091](../day-091-性能剖析/README.md) · [总目录](../../README.md) · [Day 093 →](../day-093-网络编程深入/README.md) · [在线阅读](https://python.geek0ne.com/day-092/)

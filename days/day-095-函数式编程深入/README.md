@@ -794,3 +794,8 @@ asyncio.run(main())
 - [函数式编程 in Python (PyCon Talk)](https://www.youtube.com/watch?v=3XFX4mAU7WQ)
 - [Pyrsistent - 不可变数据结构库](https://github.com/tobgu/pyrsistent)
 - [Toolz - 函数式编程工具库](https://toolz.readthedocs.io/)
+
+---
+
+<!-- py200-nav -->
+[← Day 094](../day-094-安全编程/README.md) · [总目录](../../README.md) · [Day 096 →](../day-096-ast与代码分析/README.md) · [在线阅读](https://python.geek0ne.com/day-095/)

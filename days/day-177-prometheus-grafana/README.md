@@ -683,3 +683,8 @@ docker ps --format '{{.Names}}' | grep d177 || echo "无残留容器"
 - `code/04-scrape-and-dashboard.py` —— 采集配置 + Grafana provisioning 生成
 - `diagrams/README.md` —— 五张原理图
 - `exercises/checklist.md` —— 练习与检查表
+
+---
+
+<!-- py200-nav -->
+[← Day 176](../day-176-elk-日志系统/README.md) · [总目录](../../README.md) · [Day 178 →](../day-178-容器编排-k8s/README.md) · [在线阅读](https://python.geek0ne.com/day-177/)

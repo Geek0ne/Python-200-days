@@ -867,3 +867,8 @@ curl http://127.0.0.1:8000/stats/
 ## 明天预告
 
 Day 068 将学习**数据库基础**——SQLite3 模块、SQL 语言基础（CRUD、JOIN、索引）、连接池与事务管理。我们将构建一个完整的通讯录管理系统，打好数据库操作的基本功！
+
+---
+
+<!-- py200-nav -->
+[← Day 066](../day-066-flask-进阶/README.md) · [总目录](../../README.md) · [Day 068 →](../day-068-数据库基础/README.md) · [在线阅读](https://python.geek0ne.com/day-067/)

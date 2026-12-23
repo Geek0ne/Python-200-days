@@ -401,3 +401,8 @@ div p a   命中: ['直接孙链接', '深层嵌套链接']
 - **用 lxml** 提升解析速度。
 
 ⚠️ 合规提示：遵守 robots.txt 与频率限制，"优化"应是减少重复请求、降低对方负担，而非绕过检测高频抓取。
+
+---
+
+<!-- py200-nav -->
+[← Day 126](../day-126-requests深入/README.md) · [总目录](../../README.md) · [Day 128 →](../day-128-scrapy-框架/README.md) · [在线阅读](https://python.geek0ne.com/day-127/)

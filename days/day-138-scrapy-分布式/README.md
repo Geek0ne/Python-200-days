@@ -312,3 +312,8 @@ print(f"内存节省约 {n * per_member / (m / 8):.0f} 倍")
 小例子：`?b=2&a=1` 和 `?a=1&b=2` 规范化后指纹相同，只爬一次；POST `/api` 带 `{"page":1}` 和 `{"page":2}` 指纹不同，都保留。
 
 💡 提示：若业务上认为"同 URL 不同跟踪参数"是同一页（如 `utm_source`），需自定义指纹函数先剔除无关参数。
+
+---
+
+<!-- py200-nav -->
+[← Day 137](../day-137-浏览器指纹规避/README.md) · [总目录](../../README.md) · [Day 139 →](../day-139-数据存储管道/README.md) · [在线阅读](https://python.geek0ne.com/day-138/)

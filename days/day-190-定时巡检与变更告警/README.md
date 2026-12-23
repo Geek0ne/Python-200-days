@@ -812,3 +812,8 @@ AttributeError: 'NoneType' object has no attribute '__dict__'
 ## 下一步
 
 Day 191 起进入综合项目 II（AI 赋能反爬数据平台）。今天这套"调度 + 幂等 + 降噪 + 一键部署"的骨架会直接复用：爬虫的定时抓取、代理池轮换的去重、验证码失败的重试，本质上是同一组问题。
+
+---
+
+<!-- py200-nav -->
+[← Day 189](../day-189-资产入库与趋势可视化/README.md) · [总目录](../../README.md) · [Day 191 →](../day-191-爬虫引擎架构与骨架/README.md) · [在线阅读](https://python.geek0ne.com/day-190/)

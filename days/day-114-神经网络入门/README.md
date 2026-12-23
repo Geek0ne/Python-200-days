@@ -493,3 +493,8 @@ Adam 用梯度二阶矩（RMS）估计对每个参数的更新做归一化，有
 | 损失函数 | 分类用 CrossEntropy，回归用 MSELoss |
 | 优化器 | 新手用 Adam，调参用 SGD+Momentum |
 | 训练循环 | forward → loss → backward → step → zero_grad |
+
+---
+
+<!-- py200-nav -->
+[← Day 113](../day-113-pytorch-基础/README.md) · [总目录](../../README.md) · [Day 115 →](../day-115-训练流程/README.md) · [在线阅读](https://python.geek0ne.com/day-114/)

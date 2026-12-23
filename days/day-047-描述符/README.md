@@ -774,3 +774,8 @@ ValueError: 'x' in __slots__ conflicts with class variable
 需要注意一个限制：**同一个名字不能既是 slot 又是类级自定义描述符**，否则定义类时就抛 `ValueError`（如上）。因此若想在 slotted 类里用自定义描述符，要么让它管理**别的**名字、把值存进某个 slot，要么干脆不用 `__slots__`。另外，自定义描述符里常见的 `obj.__dict__[name] = value` 写法在纯 slotted 类上会失败（没有 `__dict__`），需改用槽位存储。
 
 ⚠️ 注意：本章 5.2 的 `ValidatedSlot` 示例用了 `obj.__dict__`，那只适用于「带 `__dict__` 的类」；真正纯 `__slots__` 的类要换成槽位或 `object.__setattr__` 来存值。
+
+---
+
+<!-- py200-nav -->
+[← Day 046](../day-046-元类/README.md) · [总目录](../../README.md) · [Day 048 →](../day-048-混入/README.md) · [在线阅读](https://python.geek0ne.com/day-047/)

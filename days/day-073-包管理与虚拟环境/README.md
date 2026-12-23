@@ -1001,3 +1001,8 @@ twine upload dist/*
 ## 明天预告
 
 Day 074 我们将学习**单元测试进阶**——TDD 流程、参数化测试、集成测试、异步测试。掌握测试技能是成为专业开发者的关键一步！
+
+---
+
+<!-- py200-nav -->
+[← Day 072](../day-072-测试与数据库安全/README.md) · [总目录](../../README.md) · [Day 074 →](../day-074-日志调试与正则进阶/README.md) · [在线阅读](https://python.geek0ne.com/day-073/)

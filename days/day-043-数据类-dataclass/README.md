@@ -414,3 +414,8 @@ dataclass 生成的 `__init__` 参数顺序是**父类字段在前、子类字�
 - [PEP 557 – Data Classes](https://peps.python.org/pep-0557/)
 - [Python dataclasses 官方文档](https://docs.python.org/3/library/dataclasses.html)
 - [Raymond Hettinger 的 dataclass 演讲](https://www.youtube.com/watch?v=T-TwcmT6Rcw)
+
+---
+
+<!-- py200-nav -->
+[← Day 042](../day-042-类型提示与检查/README.md) · [总目录](../../README.md) · [Day 044 →](../day-044-枚举与常量/README.md) · [在线阅读](https://python.geek0ne.com/day-043/)

@@ -1438,3 +1438,8 @@ days/day-156-scapy-数据包构造/
 | pcap 理解 | 只有 `wrpcap`/`rdpcap` 调用 | **自己写 pcap 字节**，让 scapy 读回来交叉验证（含大端与截断容错） |
 | 分片 | 只在思考题里提过 | `04` 实验 5：分片 → 每片校验和 → 偏移 8 字节单位 → 自己重组 → 缺片报错 |
 | 攻击/防护 | 散落在各节 | 第五节（攻击+检测原理）、第六节（防护/修复）集中成章 |
+
+---
+
+<!-- py200-nav -->
+[← Day 155](../day-155-mitmproxy-中间人/README.md) · [总目录](../../README.md) · [Day 157 →](../day-157-pyshark-流量分析/README.md) · [在线阅读](https://python.geek0ne.com/day-156/)

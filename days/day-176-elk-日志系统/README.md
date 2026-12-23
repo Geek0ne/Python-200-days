@@ -665,3 +665,8 @@ curl -s -X DELETE "http://localhost:9200/logs-2026.09.*/"
 <div align="center">
   <sub>Day 176 · Phase 11 · 自动化运维与 DevOps</sub>
 </div>
+
+---
+
+<!-- py200-nav -->
+[← Day 175](../day-175-ansible-批量部署/README.md) · [总目录](../../README.md) · [Day 177 →](../day-177-prometheus-grafana/README.md) · [在线阅读](https://python.geek0ne.com/day-176/)

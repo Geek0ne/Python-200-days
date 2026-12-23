@@ -438,3 +438,8 @@ for i in range(6):
 - 布隆过滤器详解：https://en.wikipedia.org/wiki/Bloom_filter
 - Scrapy AutoThrottle：https://docs.scrapy.org/en/latest/topics/autothrottle.html
 - 明天预告：Day 132 代理池搭建 -- 当 IP 被封时的"车轮战"方案。
+
+---
+
+<!-- py200-nav -->
+[← Day 130](../day-130-playwright-现代爬虫/README.md) · [总目录](../../README.md) · [Day 132 →](../day-132-代理池搭建/README.md) · [在线阅读](https://python.geek0ne.com/day-131/)

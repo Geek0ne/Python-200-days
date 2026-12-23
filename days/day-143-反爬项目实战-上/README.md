@@ -209,3 +209,8 @@ Playwright 原生支持 WebSocket 事件：`page.on("websocket", handler)` 拿�
 - 代理池 = 采集 + 验证 + 评分 + 加权供给，核心是把单 IP 频率压到阈值下
 - 动态页面两条路：DOM 渲染路线（通用慢）与 XHR 接口路线（快但需分析）
 - 无头检测的本质是指纹差异，可用 init script 抹平基础特征
+
+---
+
+<!-- py200-nav -->
+[← Day 142](../day-142-爬虫法律与规范/README.md) · [总目录](../../README.md) · [Day 144 →](../day-144-反爬项目实战-下/README.md) · [在线阅读](https://python.geek0ne.com/day-143/)

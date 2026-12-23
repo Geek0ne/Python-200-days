@@ -642,3 +642,8 @@ b'\xef\xbb\xbf'
 **BOM**（字节顺序标记）是文件开头的 `EF BB BF` 三字节，Excel 导出 UTF-8 CSV 时经常带上它。用 `utf-8-sig` 读取会自动剥离；若用普通 `utf-8`，BOM 会变成字符 `\ufeff` 粘在第一个字段上，于是表头 `姓名` 变成 `\ufeff姓名`，后续按列名取值全部失败。
 
 💡 提示：读写文本一律显式写 `encoding="utf-8"`，别依赖系统默认（Windows 中文环境常是 GBK）；图片、音频、压缩包必须用 `rb`/`wb`，二进制模式不做任何编码与换行转换。
+
+---
+
+<!-- py200-nav -->
+[← Day 015](../day-015-阶段项目-python-工具箱/README.md) · [总目录](../../README.md) · [Day 017 →](../day-017-异常处理/README.md) · [在线阅读](https://python.geek0ne.com/day-016/)

@@ -736,3 +736,8 @@ WORLD
 - [Typer — 基于类型提示的 CLI 框架](https://typer.tiangolo.com/)
 - [Python 打包用户指南](https://packaging.python.org/)
 - [Fire 库 — 自动生成 CLI](https://github.com/google/python-fire)
+
+---
+
+<!-- py200-nav -->
+[← Day 029](../day-029-算法入门/README.md) · [总目录](../../README.md) · [Day 031 →](../day-031-类与对象/README.md) · [在线阅读](https://python.geek0ne.com/day-030/)

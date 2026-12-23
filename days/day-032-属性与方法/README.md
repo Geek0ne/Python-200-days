@@ -713,3 +713,8 @@ print(list(vars(a)))         # 实例字典里的真实名字
 - [Python @staticmethod 文档](https://docs.python.org/3/library/functions.html#staticmethod)
 - [Python cached_property](https://docs.python.org/3/library/functools.html#functools.cached_property)
 - [Real Python — Python Properties](https://realpython.com/python-property/)
+
+---
+
+<!-- py200-nav -->
+[← Day 031](../day-031-类与对象/README.md) · [总目录](../../README.md) · [Day 033 →](../day-033-继承/README.md) · [在线阅读](https://python.geek0ne.com/day-032/)

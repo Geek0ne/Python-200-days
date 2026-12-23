@@ -1092,3 +1092,8 @@ $ git worktree list
 - CPython 开发者指南（Developer's Guide）：提交信息、NEWS 条目、patchcheck
 - GitHub Docs：fork a repo、syncing a fork、dismiss stale approvals
 - Pro Git，第 5 章「分布式 Git」：维护者与贡献者视角
+
+---
+
+<!-- py200-nav -->
+[← Day 197](../day-197-面试准备/README.md) · [总目录](../../README.md) · [Day 199 →](../day-199-技术写作/README.md) · [在线阅读](https://python.geek0ne.com/day-198/)

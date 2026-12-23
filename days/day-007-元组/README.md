@@ -952,3 +952,8 @@ unhashable type: 'list'
 | namedtuple 使用 | □ 理解 □ 熟练 □ 精通 |
 | 列表 vs 元组性能对比 | □ 理解 □ 熟练 □ 精通 |
 | 实战：坐标系统 | □ 理解 □ 熟练 □ 精通 |
+
+---
+
+<!-- py200-nav -->
+[← Day 006](../day-006-列表/README.md) · [总目录](../../README.md) · [Day 008 →](../day-008-字典/README.md) · [在线阅读](https://python.geek0ne.com/day-007/)

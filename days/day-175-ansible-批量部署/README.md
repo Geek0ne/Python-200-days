@@ -1066,3 +1066,8 @@ ls code/
    - **block/rescue/always**：部署步骤包进 `block`，`rescue` 里做回滚动作（恢复符号链接、重启旧版本），`always` 里做清理和结果上报；
    - **金丝雀 + 健康门禁**：先 `serial: 1` 发一台并通过健康检查，再放后续批次；门禁失败自动触发 rescue，把影响面控制在 1 台；
    - **记录已变更主机清单**：回滚只针对真正 changed 的机器，不打扰健康节点，并留下审计日志。
+
+---
+
+<!-- py200-nav -->
+[← Day 174](../day-174-ci-cd-github-actions/README.md) · [总目录](../../README.md) · [Day 176 →](../day-176-elk-日志系统/README.md) · [在线阅读](https://python.geek0ne.com/day-175/)

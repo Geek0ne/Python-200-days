@@ -950,3 +950,8 @@ print("恢复:", restored.current_intent, restored.slots)
 ---
 
 > 💡 **今日关键点**：状态机是管理复杂对话流程的核心工具。它让机器人从"一问一答"进化到"理解上下文的多轮对话"。掌握状态机设计，是构建真正智能对话系统的基础。
+
+---
+
+<!-- py200-nav -->
+[← Day 086](../day-086-nlp基础-nltk-spacy/README.md) · [总目录](../../README.md) · [Day 088 →](../day-088-pygame框架入门/README.md) · [在线阅读](https://python.geek0ne.com/day-087/)

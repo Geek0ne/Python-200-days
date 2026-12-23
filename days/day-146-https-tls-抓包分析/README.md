@@ -86,3 +86,8 @@ RSA 交换：服务器私钥一旦泄露，历史抓包全部可解密。ECDHE�
 ## 六、图解
 
 见 `diagrams/README.md`：TLS 握手时序图、证书信任链、MITM 原理。
+
+---
+
+<!-- py200-nav -->
+[← Day 145](../day-145-阶段收官/README.md) · [总目录](../../README.md) · [Day 147 →](../day-147-密码学基础/README.md) · [在线阅读](https://python.geek0ne.com/day-146/)

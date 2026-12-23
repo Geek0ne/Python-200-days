@@ -1329,3 +1329,8 @@ asyncio 200 协程: 0.06s, Python对象峰值 312KB, 线程数 1
 ---
 
 > **明日预告**：Day 058 — 并发模型对比，线程 vs 进程 vs 协程的深度对比与基准测试。
+
+---
+
+<!-- py200-nav -->
+[← Day 056](../day-056-异步编程-asyncio/README.md) · [总目录](../../README.md) · [Day 058 →](../day-058-并发模型对比/README.md) · [在线阅读](https://python.geek0ne.com/day-057/)

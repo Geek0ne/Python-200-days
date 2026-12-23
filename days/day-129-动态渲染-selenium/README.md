@@ -312,3 +312,8 @@ elem.get_attribute("href")                   # 取属性
 elem.text                                    # 取可见文本
 driver.execute_script("return arguments[0].textContent", elem)  # 取隐藏文本
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 128](../day-128-scrapy-框架/README.md) · [总目录](../../README.md) · [Day 130 →](../day-130-playwright-现代爬虫/README.md) · [在线阅读](https://python.geek0ne.com/day-129/)

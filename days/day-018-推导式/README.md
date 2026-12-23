@@ -784,3 +784,8 @@ print(rotated == rotated2)    # True
 ---
 
 > **下集预告：Day 019 — 高阶函数与 Lambda**
+
+---
+
+<!-- py200-nav -->
+[← Day 017](../day-017-异常处理/README.md) · [总目录](../../README.md) · [Day 019 →](../day-019-lambda-函数式编程/README.md) · [在线阅读](https://python.geek0ne.com/day-018/)

@@ -2006,3 +2006,8 @@ ORM 把拼接封装掉了，但两个常见误区仍会造成注入：
 - [ ] 关键接口有 SQL 注入的自动化测试用例（拿本章 payload 当测试数据）
 
 > 💡 本部分所有代码只用 `sqlite3` 标准库即可复现，不需要 MySQL 环境——SQL 注入的原理与方言无关。
+
+---
+
+<!-- py200-nav -->
+[← Day 071](../day-071-orm深入-sqlalchemy/README.md) · [总目录](../../README.md) · [Day 073 →](../day-073-包管理与虚拟环境/README.md) · [在线阅读](https://python.geek0ne.com/day-072/)

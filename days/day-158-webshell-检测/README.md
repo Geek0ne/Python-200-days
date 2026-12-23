@@ -814,3 +814,8 @@ python3 days/day-158-webshell-检测/code/03-webshell-scanner.py ./my-offline-co
 2. 给规则引擎加**注释剔除**（先剥掉 `//` 与 `/* */` 再匹配），量化 `docs.txt` 的降噪效果
 3. 给 `.cs` / `.md` / `.txt` 设计扩展名策略，比较误报变化
 4. 写一份"命中即删除"的反例说明：为什么自动化删除危险文件是错误设计
+
+---
+
+<!-- py200-nav -->
+[← Day 157](../day-157-pyshark-流量分析/README.md) · [总目录](../../README.md) · [Day 159 →](../day-159-安全审计工具/README.md) · [在线阅读](https://python.geek0ne.com/day-158/)

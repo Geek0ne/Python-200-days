@@ -937,3 +937,8 @@ P=0.99  N=1/2/4/8/64 -> ['1.00x', '1.98x', '3.88x', '7.48x', '39.26x']  上限=1
 - [Python multiprocessing 官方文档](https://docs.python.org/3/library/multiprocessing.html)
 - [Amdahl's Law — Wikipedia](https://en.wikipedia.org/wiki/Amdahl%27s_law)
 - [Numba 官方性能技巧](https://numba.pydata.org/numba-doc/latest/user/performance-tips.html)
+
+---
+
+<!-- py200-nav -->
+[← Day 059](../day-059-c-扩展与性能优化/README.md) · [总目录](../../README.md) · [Day 061 →](../day-061-文件与路径操作/README.md) · [在线阅读](https://python.geek0ne.com/day-060/)

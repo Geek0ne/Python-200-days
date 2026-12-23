@@ -750,3 +750,8 @@ ls /tmp/day189-* 2>/dev/null                              # 无残留文件
 
 仓库内不产生数据库、HTML 或扫描 JSON；`out/` 与 `__pycache__/` 均已被 `.gitignore` 覆盖。
 `04-perf-benchmark.py` 使用 `TemporaryDirectory`，异常退出也会自动清理。
+
+---
+
+<!-- py200-nav -->
+[← Day 188](../day-188-web漏洞检测-sqli-xss/README.md) · [总目录](../../README.md) · [Day 190 →](../day-190-定时巡检与变更告警/README.md) · [在线阅读](https://python.geek0ne.com/day-189/)

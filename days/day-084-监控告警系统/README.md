@@ -1044,3 +1044,8 @@ esc.on_alert("内存过高")   # 恢复后重新从邮件开始
 ---
 
 > 🎯 **今日产出**：一个完整的服务器监控告警系统，支持指标采集、规则引擎、告警通知和巡检报告
+
+---
+
+<!-- py200-nav -->
+[← Day 083](../day-083-远程部署/README.md) · [总目录](../../README.md) · [Day 085 →](../day-085-websocket-通信/README.md) · [在线阅读](https://python.geek0ne.com/day-084/)

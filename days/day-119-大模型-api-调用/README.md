@@ -551,3 +551,8 @@ for attempt in range(3):
 - [DeepSeek API 文档](https://platform.deepseek.com/api-docs)
 - [Prompt Engineering Guide](https://www.promptingguide.ai/zh)
 - [OpenAI Cookbook](https://cookbook.openai.com/)
+
+---
+
+<!-- py200-nav -->
+[← Day 118](../day-118-nlp-分词与文本分类/README.md) · [总目录](../../README.md) · [Day 120 →](../day-120-langchain-rag/README.md) · [在线阅读](https://python.geek0ne.com/day-119/)

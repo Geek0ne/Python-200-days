@@ -969,3 +969,8 @@ os.listdir: 0.0014s   Path.iterdir: 0.0048s
 ```
 
 结果完全一致，但只取名字时 `os.listdir` 快了约 3 倍——省下的正是创建 5000 个 `Path` 对象的成本。
+
+---
+
+<!-- py200-nav -->
+[← Day 060](../day-060-阶段项目-高性能计算/README.md) · [总目录](../../README.md) · [Day 062 →](../day-062-数据序列化与配置管理/README.md) · [在线阅读](https://python.geek0ne.com/day-061/)

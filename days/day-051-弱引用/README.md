@@ -643,3 +643,8 @@ print(events2)   # ['cycle collected']
 ---
 
 > **明日预告**：Day 052 — 深拷贝与浅拷贝，理解 Python 对象的复制机制。
+
+---
+
+<!-- py200-nav -->
+[← Day 050](../day-050-slots-槽/README.md) · [总目录](../../README.md) · [Day 052 →](../day-052-深拷贝与浅拷贝/README.md) · [在线阅读](https://python.geek0ne.com/day-051/)

@@ -478,3 +478,8 @@ xl/_rels/workbook.xml.rels
 | 数据分析 | pandas | 强大的类型推断/聚合能力 |
 | 老系统兼容（.xls） | xlrd/xlwt | 唯一支持旧格式的方案 |
 | 超大文件处理 | 分块读取/迭代器 | 避免内存溢出 |
+
+---
+
+<!-- py200-nav -->
+[← Day 062](../day-062-数据序列化与配置管理/README.md) · [总目录](../../README.md) · [Day 064 →](../day-064-网络请求/README.md) · [在线阅读](https://python.geek0ne.com/day-063/)

@@ -889,3 +889,8 @@ print(count)   # 2
 ```
 
 预期输出：两行依次为 `1`、`2`。第二种 `increment` 是纯函数（不碰任何外部状态），好测试、好复用，调用方明确决定何时更新 `count`。
+
+---
+
+<!-- py200-nav -->
+[← Day 012](../day-012-函数进阶/README.md) · [总目录](../../README.md) · [Day 014 →](../day-014-模块与包/README.md) · [在线阅读](https://python.geek0ne.com/day-013/)

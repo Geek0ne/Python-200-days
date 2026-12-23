@@ -625,3 +625,8 @@ except AttributeError as e:
 - [PEP 8 — 命名规范](https://www.python.org/dev/peps/pep-0008/#naming-conventions)
 - [CPython 内部：PyLongObject](https://docs.python.org/3/c-api/long.html)
 - [Python Tutor — 可视化代码执行](https://pythontutor.com/)
+
+---
+
+<!-- py200-nav -->
+[← Day 001](../day-001-你好-python/README.md) · [总目录](../../README.md) · [Day 003 →](../day-003-字符串深入/README.md) · [在线阅读](https://python.geek0ne.com/day-002/)

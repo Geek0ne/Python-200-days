@@ -617,3 +617,8 @@ docker volume ls | grep 173                    # 空
 docker network ls --filter name=day173         # 空
 ss -ltnp | grep -E '18080|18081'               # 空
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 172](../day-172-docker容器化/README.md) · [总目录](../../README.md) · [Day 174 →](../day-174-ci-cd-github-actions/README.md) · [在线阅读](https://python.geek0ne.com/day-173/)

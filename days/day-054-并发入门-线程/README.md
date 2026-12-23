@@ -799,3 +799,8 @@ os.unlink(path)                       # 清理
 | **ThreadPoolExecutor** | 线程池，推荐的并发下载方式 |
 
 > 📌 明天预告：Day 055 — 并发进阶：进程（multiprocessing 模块）
+
+---
+
+<!-- py200-nav -->
+[← Day 053](../day-053-内存管理与垃圾回收/README.md) · [总目录](../../README.md) · [Day 055 →](../day-055-并发进阶-进程/README.md) · [在线阅读](https://python.geek0ne.com/day-054/)

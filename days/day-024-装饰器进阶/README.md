@@ -516,3 +516,8 @@ print(compute_count)    # 1：加锁保证只计算一次
 - Python `functools.lru_cache` 源码
 - `tenacity` 库——专业的重试库
 - `cachetools` 库——专业的缓存库
+
+---
+
+<!-- py200-nav -->
+[← Day 023](../day-023-装饰器入门/README.md) · [总目录](../../README.md) · [Day 025 →](../day-025-上下文管理器/README.md) · [在线阅读](https://python.geek0ne.com/day-024/)

@@ -598,3 +598,8 @@ Counter → 专注计数，一行完成词频统计
     ↓
 实战词频统计 → 从原始文本到数据分析的完整管道
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 007](../day-007-元组/README.md) · [总目录](../../README.md) · [Day 009 →](../day-009-集合/README.md) · [在线阅读](https://python.geek0ne.com/day-008/)

@@ -893,3 +893,8 @@ K8s 清单本质就是结构化数据（YAML/JSON 都能表达），所以完全
 不配 readiness 的后果：Pod 一进入 Running 就可能被 Service 纳入流量，而应用其实还没准备好，滚动更新期间就会掉请求、报 502。
 
 ⚠️ 注意：本日清单给 `nginx:1.14.2` 配了 `/health` 和 `/ready` 两个探测路径，但官方 nginx 镜像默认并没有这两个 location，直接 apply 会探测失败。照抄时要改成 `/`，或在镜像/ConfigMap 里补上对应配置（需自行准备环境验证）。
+
+---
+
+<!-- py200-nav -->
+[← Day 177](../day-177-prometheus-grafana/README.md) · [总目录](../../README.md) · [Day 179 →](../day-179-terraform-基础设施/README.md) · [在线阅读](https://python.geek0ne.com/day-178/)

@@ -568,3 +568,8 @@ print(sys.getsizeof('😊' * 100))  # 460 ≈ 头部 + 100×4 字节
 ```
 
 💡 提示：`len()` 数的是**码点**而不是"肉眼看到的字符"，例如带肤色修饰的 emoji、组合音标可能让 `len` 大于直觉值；另外这是 CPython 的实现细节，PyPy 等其他解释器的存储策略可能不同。
+
+---
+
+<!-- py200-nav -->
+[← Day 025](../day-025-上下文管理器/README.md) · [总目录](../../README.md) · [Day 027 →](../day-027-时间与日期/README.md) · [在线阅读](https://python.geek0ne.com/day-026/)

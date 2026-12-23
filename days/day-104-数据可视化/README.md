@@ -587,3 +587,8 @@ pairplot 会画 n×n 个子图，特征一多就是「组合爆炸」（10 个�
 - 看分布 → 直方/密度
 - 看关系 → 散点/热力
 - 看异常 → 箱线
+
+---
+
+<!-- py200-nav -->
+[← Day 103](../day-103-pandas-进阶/README.md) · [总目录](../../README.md) · [Day 105 →](../day-105-阶段项目-数据分析-pipeline/README.md) · [在线阅读](https://python.geek0ne.com/day-104/)

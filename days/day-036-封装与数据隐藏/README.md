@@ -788,3 +788,8 @@ print(s._items)
 ✅ 描述符协议 —— 属性访问的底层机制
 ✅ 实战：API 客户端 —— 安全的封装实践
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 035](../day-035-特殊方法/README.md) · [总目录](../../README.md) · [Day 037 →](../day-037-组合与聚合/README.md) · [在线阅读](https://python.geek0ne.com/day-036/)

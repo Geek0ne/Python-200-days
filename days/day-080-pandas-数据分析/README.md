@@ -1049,3 +1049,8 @@ print("均值填充后标准差:", round(filled.std(), 1))
 - [Pandas 10 分钟入门](https://pandas.pydata.org/docs/user_guide/10min.html)
 - [Pandas 编程指南](https://pandas.pydata.org/docs/user_guide/cookbook.html)
 - [Python for Data Analysis (Wes McKinney)](https://wesmckinney.com/book/)
+
+---
+
+<!-- py200-nav -->
+[← Day 079](../day-079-numpy-基础/README.md) · [总目录](../../README.md) · [Day 081 →](../day-081-matplotlib-plotly-数据可视化/README.md) · [在线阅读](https://python.geek0ne.com/day-080/)

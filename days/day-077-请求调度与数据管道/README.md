@@ -739,3 +739,8 @@ print(f"加速约 {a_time / b_time:.0f} 倍")
 | **断点续爬** | JOBDIR 持久化调度器状态，支持中断恢复 |
 
 > 🎯 **明天预告**：Day 078 将学习反爬策略的应对——UA 轮换、IP 代理池、验证码处理、Cookie 管理，让我们的爬虫更健壮。
+
+---
+
+<!-- py200-nav -->
+[← Day 076](../day-076-scrapy框架入门/README.md) · [总目录](../../README.md) · [Day 078 →](../day-078-爬虫部署与监控/README.md) · [在线阅读](https://python.geek0ne.com/day-077/)

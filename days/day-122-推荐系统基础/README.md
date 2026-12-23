@@ -426,3 +426,8 @@ for name in users:
 - [《推荐系统实践》- 项亮](https://book.douban.com/subject/10765214/)
 - [Netflix Prize 经典论文](https://datajobs.com/data-science-repo/Recommender-Systems-%5BNetflix%5D.pdf)
 - [RecBole 推荐系统框架](https://recbole.io/)
+
+---
+
+<!-- py200-nav -->
+[← Day 121](../day-121-异常检测与安全交叉/README.md) · [总目录](../../README.md) · [Day 123 →](../day-123-模型部署/README.md) · [在线阅读](https://python.geek0ne.com/day-122/)

@@ -1046,3 +1046,8 @@ for label, cfg in (("配置A：禁用 W001", cfg_a), ("配置B：启用 W001 且
 | 安全执行 | `ast.literal_eval` 只解析字面量，`eval/exec` 有安全风险 |
 
 > **明日预告**：Day 097 — 领域特定语言（DSL），用 Python 元编程构建自己的 DSL！
+
+---
+
+<!-- py200-nav -->
+[← Day 095](../day-095-函数式编程深入/README.md) · [总目录](../../README.md) · [Day 097 →](../day-097-领域特定语言-dsl/README.md) · [在线阅读](https://python.geek0ne.com/day-096/)

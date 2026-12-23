@@ -885,3 +885,8 @@ print(os.PathLike.__abstractmethods__)    # frozenset({'__fspath__'})
 | **ABCMeta** | ABC 的底层元类，负责检查抽象方法 |
 | **register()** | 注册虚拟子类，无需继承也能被识别 |
 | **接口契约** | ABC 确保子类实现特定方法，提供类型安全 |
+
+---
+
+<!-- py200-nav -->
+[← Day 048](../day-048-混入/README.md) · [总目录](../../README.md) · [Day 050 →](../day-050-slots-槽/README.md) · [在线阅读](https://python.geek0ne.com/day-049/)

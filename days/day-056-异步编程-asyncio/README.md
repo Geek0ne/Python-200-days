@@ -886,3 +886,8 @@ asyncio.run(main())
 | **核心原则** | I/O 操作用 `await`，避免同步阻塞，Task 创建后要等待 |
 
 > 💡 **下一步**：Day 057 将深入学习 asyncio 的进阶特性——异步上下文管理器、异步迭代器和 aiohttp 实战。
+
+---
+
+<!-- py200-nav -->
+[← Day 055](../day-055-并发进阶-进程/README.md) · [总目录](../../README.md) · [Day 057 →](../day-057-asyncio-进阶/README.md) · [在线阅读](https://python.geek0ne.com/day-056/)

@@ -806,3 +806,8 @@ docker image ls -f reference='day172:*'
 
 Day 173 将用 `docker compose` 把今天的单体容器 + Redis + PostgreSQL 编排出一个网络，
 重点是**服务名解析**（`redis` 而不是 `172.17.0.x`）与数据卷持久化。
+
+---
+
+<!-- py200-nav -->
+[← Day 171](../day-171-通知告警/README.md) · [总目录](../../README.md) · [Day 173 →](../day-173-docker-compose/README.md) · [在线阅读](https://python.geek0ne.com/day-172/)

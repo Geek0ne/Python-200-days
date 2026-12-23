@@ -497,3 +497,8 @@ print(f"取最小值        : {min(rounds)*1e3:.2f} 毫秒  <- 最稳定、最�
 - [Python 官方文档 - cProfile](https://docs.python.org/3/library/profile.html)
 - [line_profiler GitHub](https://github.com/pyutils/line_profiler)
 - [memory_profiler GitHub](https://pythonhosted.org/MemoryProfiler/)
+
+---
+
+<!-- py200-nav -->
+[← Day 090](../day-090-碰撞检测与动画/README.md) · [总目录](../../README.md) · [Day 092 →](../day-092-代码优化技巧/README.md) · [在线阅读](https://python.geek0ne.com/day-091/)

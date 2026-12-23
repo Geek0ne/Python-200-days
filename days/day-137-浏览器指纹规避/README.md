@@ -250,3 +250,8 @@ pip install undetected-chromedriver curl_cffi DrissionPage
 **自检口诀**：先用浏览器访问 `https://browserleaks.com/` 与 `https://tls.browserleaks.com/json`，
 记录自己环境的 Canvas / WebGL / JA3 三项基线，再用爬虫环境请求同一页面做 diff，
 凡是不一致且非有意伪装的差异，都是破绽。
+
+---
+
+<!-- py200-nav -->
+[← Day 136](../day-136-js-逆向进阶/README.md) · [总目录](../../README.md) · [Day 138 →](../day-138-scrapy-分布式/README.md) · [在线阅读](https://python.geek0ne.com/day-137/)

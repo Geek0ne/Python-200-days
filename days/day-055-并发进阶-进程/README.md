@@ -766,3 +766,8 @@ mp.Pool(processes=None)
 # 惰性: imap(func, iterable) / imap_unordered(func, iterable)
 # 控制: close() / terminate() / join()
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 054](../day-054-并发入门-线程/README.md) · [总目录](../../README.md) · [Day 056 →](../day-056-异步编程-asyncio/README.md) · [在线阅读](https://python.geek0ne.com/day-055/)

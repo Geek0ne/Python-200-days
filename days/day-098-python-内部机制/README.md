@@ -1003,3 +1003,8 @@ classify: 覆盖 4/5 行 = 80%
 ---
 
 > **明日预告**：Day 099 — 扩展 Python（Cython、Pybind11、混合编程）
+
+---
+
+<!-- py200-nav -->
+[← Day 097](../day-097-领域特定语言-dsl/README.md) · [总目录](../../README.md) · [Day 099 →](../day-099-扩展-python/README.md) · [在线阅读](https://python.geek0ne.com/day-098/)

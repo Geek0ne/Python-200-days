@@ -580,3 +580,8 @@ print("细分步长检测        :", substep_hit(x0, x1, *wall))    # True → �
 - [Pygame 官方文档 - Sprite](https://www.pygame.org/docs/ref/sprite.html)
 - [Game Programming Patterns - Double Buffer](https://gameprogrammingpatterns.com/double-buffer.html)
 - [Red Blob Games - 碰撞检测](https://www.redblobgames.com/articles/visibility/)
+
+---
+
+<!-- py200-nav -->
+[← Day 089](../day-089-游戏循环与事件/README.md) · [总目录](../../README.md) · [Day 091 →](../day-091-性能剖析/README.md) · [在线阅读](https://python.geek0ne.com/day-090/)

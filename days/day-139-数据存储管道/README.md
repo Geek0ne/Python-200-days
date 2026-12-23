@@ -279,3 +279,8 @@ with tempfile.TemporaryDirectory() as tmp:
 关键：报表要有**对比基线**（环比/同比），单个数字看不出好坏；保留每爬虫每站点粒度，方便定位是哪个爬虫出了问题。
 
 小例子：报表显示"price 非空率从 99.9% 掉到 70%"，立刻知道是价格选择器失效，而不是模糊的"数据好像少了"。
+
+---
+
+<!-- py200-nav -->
+[← Day 138](../day-138-scrapy-分布式/README.md) · [总目录](../../README.md) · [Day 140 →](../day-140-app-爬虫基础/README.md) · [在线阅读](https://python.geek0ne.com/day-139/)

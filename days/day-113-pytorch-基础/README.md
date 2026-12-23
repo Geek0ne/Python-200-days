@@ -449,3 +449,8 @@ print("真实关系: y = 3.0000x + 1.0000")
 ---
 
 > 💡 **明日预告**：Day 114 将学习 PyTorch 神经网络构建（nn.Module、损失函数、优化器）
+
+---
+
+<!-- py200-nav -->
+[← Day 112](../day-112-模型调优-pipeline/README.md) · [总目录](../../README.md) · [Day 114 →](../day-114-神经网络入门/README.md) · [在线阅读](https://python.geek0ne.com/day-113/)

@@ -1399,3 +1399,8 @@ for f in days/day-155-mitmproxy-中间人/code/*.py; do
 done
 # 每个脚本都必须以 SELF-TEST OK 结尾（退出码 0）
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 154](../day-154-目录扫描与指纹识别/README.md) · [总目录](../../README.md) · [Day 156 →](../day-156-scapy-数据包构造/README.md) · [在线阅读](https://python.geek0ne.com/day-155/)

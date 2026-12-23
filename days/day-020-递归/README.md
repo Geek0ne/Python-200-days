@@ -766,3 +766,8 @@ print(fib.count)     # 177
 - [The Recursive Book of Recursion — Al Sweigart](https://nostarch.com/recursive-book-recursion)
 - [Python: Why is recursion depth limited? — Stack Overflow](https://stackoverflow.com/questions/3323001/what-is-the-maximum-recursion-depth-in-python-and-how-to-increase-it)
 - [Tail Recursion Elimination — Guido van Rossum](http://neopythonic.blogspot.com/2009/04/tail-recursion-elimination.html)
+
+---
+
+<!-- py200-nav -->
+[← Day 019](../day-019-lambda-函数式编程/README.md) · [总目录](../../README.md) · [Day 021 →](../day-021-迭代器与可迭代对象/README.md) · [在线阅读](https://python.geek0ne.com/day-020/)

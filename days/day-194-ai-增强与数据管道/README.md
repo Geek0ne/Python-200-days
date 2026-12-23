@@ -808,3 +808,8 @@ pgrep -fa '04-pipeline-e2e|02-simhash|01-risk' || echo "no process left"
 ```
 
 本课不启动任何常驻服务、不占用端口、不写系统目录。
+
+---
+
+<!-- py200-nav -->
+[← Day 193](../day-193-浏览器渲染与验证码识别/README.md) · [总目录](../../README.md) · [Day 195 →](../day-195-运维-加密与交付/README.md) · [在线阅读](https://python.geek0ne.com/day-194/)

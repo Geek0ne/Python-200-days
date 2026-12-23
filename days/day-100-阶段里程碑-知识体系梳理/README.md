@@ -345,3 +345,8 @@ class Point:
 > 🎉 **恭喜你完成 100 天！** 从 Hello World 到 Python Internals，你已经走过了很多人一辈子都不会走的路。
 > 
 > 记住：编程不是背语法，是**解决问题的思维方式**。100 天只是一个开始，真正的学习永远在路上。
+
+---
+
+<!-- py200-nav -->
+[← Day 099](../day-099-扩展-python/README.md) · [总目录](../../README.md) · [Day 101 →](../day-101-numpy-核心/README.md) · [在线阅读](https://python.geek0ne.com/day-100/)

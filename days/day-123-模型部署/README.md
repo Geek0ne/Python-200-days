@@ -590,3 +590,8 @@ user_42 连续 3 次: ['v1', 'v1', 'v1']
 - [ONNX Runtime](https://onnxruntime.ai/)
 - [MLflow 模型管理](https://mlflow.org/)
 - [BentoML](https://www.bentoml.com/)
+
+---
+
+<!-- py200-nav -->
+[← Day 122](../day-122-推荐系统基础/README.md) · [总目录](../../README.md) · [Day 124 →](../day-124-时间序列预测/README.md) · [在线阅读](https://python.geek0ne.com/day-123/)

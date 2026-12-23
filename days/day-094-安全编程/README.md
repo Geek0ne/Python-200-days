@@ -597,3 +597,8 @@ print("过期令牌   :", consume_reset_token(tok2, "y"))
 - [cryptography 库文档](https://cryptography.io/en/latest/)
 - [OWASP Top 10 安全风险](https://owasp.org/www-project-top-ten/)
 - [JWT 规范 (RFC 7519)](https://tools.ietf.org/html/rfc7519)
+
+---
+
+<!-- py200-nav -->
+[← Day 093](../day-093-网络编程深入/README.md) · [总目录](../../README.md) · [Day 095 →](../day-095-函数式编程深入/README.md) · [在线阅读](https://python.geek0ne.com/day-094/)

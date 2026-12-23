@@ -895,3 +895,8 @@ cosine([1,2,3],[4,5,6]) = 0.9746318461970762
 - [Numba 用户手册](https://numba.pydata.org/)
 - [CFFI 文档](https://cffi.readthedocs.io/)
 - [Python C 扩展最佳实践](https://docs.python.org/3/extending/)
+
+---
+
+<!-- py200-nav -->
+[← Day 058](../day-058-并发模型对比/README.md) · [总目录](../../README.md) · [Day 060 →](../day-060-阶段项目-高性能计算/README.md) · [在线阅读](https://python.geek0ne.com/day-059/)

@@ -609,3 +609,8 @@ Word2Vec 给每个词一个**静态向量**，无法区分「苹果」（水果�
 ---
 
 > 📅 **明日预告**：Day 119 — 大模型 API 调用，学习如何调用 OpenAI/DeepSeek API 以及 Prompt Engineering 技巧。
+
+---
+
+<!-- py200-nav -->
+[← Day 117](../day-117-迁移学习/README.md) · [总目录](../../README.md) · [Day 119 →](../day-119-大模型-api-调用/README.md) · [在线阅读](https://python.geek0ne.com/day-118/)

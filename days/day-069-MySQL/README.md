@@ -254,3 +254,8 @@ print(conn.execute("SELECT * FROM accounts").fetchall())
 - 连接池是服务端数据库的标配，别让 TCP 握手成为瓶颈
 - 优化慢查询的固定动作：EXPLAIN → 看 type/key/rows → 设计索引 → 验证
 - 备份的价值在恢复，定期演练
+
+---
+
+<!-- py200-nav -->
+[← Day 068](../day-068-数据库基础/README.md) · [总目录](../../README.md) · [Day 070 →](../day-070-Redis/README.md) · [在线阅读](https://python.geek0ne.com/day-069/)

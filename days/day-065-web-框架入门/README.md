@@ -703,3 +703,8 @@ HTTP 本身不记得任何人，「记住登录」靠的是**客户端每次请�
 - [Jinja2 模板引擎文档](https://jinja.palletsprojects.com/)
 - [Flask 模式——大型应用](https://flask.palletsprojects.com/en/stable/patterns/packages/)
 - [HTTP 状态码](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Status)
+
+---
+
+<!-- py200-nav -->
+[← Day 064](../day-064-网络请求/README.md) · [总目录](../../README.md) · [Day 066 →](../day-066-flask-进阶/README.md) · [在线阅读](https://python.geek0ne.com/day-065/)

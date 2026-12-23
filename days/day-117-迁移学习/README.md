@@ -341,3 +341,8 @@ Layer 5+ (深层):      检测高级语义特征
 - [PyTorch 官方迁移学习教程](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html)
 - [CS231n: Transfer Learning](https://cs231n.github.io/transfer-learning/)
 - [A Survey on Transfer Learning](https://arxiv.org/abs/0911.0735)
+
+---
+
+<!-- py200-nav -->
+[← Day 116](../day-116-cnn-卷积神经网络/README.md) · [总目录](../../README.md) · [Day 118 →](../day-118-nlp-分词与文本分类/README.md) · [在线阅读](https://python.geek0ne.com/day-117/)

@@ -1478,3 +1478,8 @@ days/day-152-xss-web-漏洞/
 └── exercises/
     └── checklist.md                 ← 完成清单 + 练习题（基础+进阶）
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 151](../day-151-sql-注入原理/README.md) · [总目录](../../README.md) · [Day 153 →](../day-153-端口扫描进阶/README.md) · [在线阅读](https://python.geek0ne.com/day-152/)

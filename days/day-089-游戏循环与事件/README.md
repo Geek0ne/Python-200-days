@@ -472,3 +472,8 @@ print(f"内部用 if   : 实际走了 {if_steps} 步（严重滞后，游戏变�
 ---
 
 > **下一步**：Day 090 — 碰撞检测与动画
+
+---
+
+<!-- py200-nav -->
+[← Day 088](../day-088-pygame框架入门/README.md) · [总目录](../../README.md) · [Day 090 →](../day-090-碰撞检测与动画/README.md) · [在线阅读](https://python.geek0ne.com/day-089/)

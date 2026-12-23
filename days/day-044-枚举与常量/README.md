@@ -646,3 +646,8 @@ True
 - [PEP 435 — Adding an Enum type to the Python standard library](https://peps.python.org/pep-0435/)
 - [Python enum 官方文档](https://docs.python.org/3/library/enum.html)
 - [Python 3.11 StrEnum 文档](https://docs.python.org/3/library/enum.html#strenum)
+
+---
+
+<!-- py200-nav -->
+[← Day 043](../day-043-数据类-dataclass/README.md) · [总目录](../../README.md) · [Day 045 →](../day-045-阶段项目-面向对象实战/README.md) · [在线阅读](https://python.geek0ne.com/day-044/)

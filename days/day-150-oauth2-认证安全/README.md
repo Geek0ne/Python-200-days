@@ -1051,3 +1051,8 @@ days/day-150-oauth2-认证安全/
 
 > ✅ **验收方式**（与 "可验证" 对应）：上面 3 个脚本分别跑 `--self-test`，
 > 全部输出 `SELF-TEST OK` 且 `exit=0`；演示模式下的预期输出见第七节。
+
+---
+
+<!-- py200-nav -->
+[← Day 149](../day-149-jwt-安全/README.md) · [总目录](../../README.md) · [Day 151 →](../day-151-sql-注入原理/README.md) · [在线阅读](https://python.geek0ne.com/day-150/)

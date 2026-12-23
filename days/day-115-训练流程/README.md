@@ -487,3 +487,8 @@ SGD 直接用**原始梯度幅度**更新，梯度小就走得慢，需要更大
 小例子：`torch.save(model.state_dict(), 'm.pth')` vs `torch.save({'epoch': e, 'model_state_dict': ..., 'optimizer_state_dict': ...}, 'ckpt.pth')`。
 
 ⚠️ 注意：只加载 state_dict 会丢掉优化器动量，续训行为可能不同；新版 `torch.load` 默认 `weights_only=True`，加载完整 checkpoint 时需按需设置。
+
+---
+
+<!-- py200-nav -->
+[← Day 114](../day-114-神经网络入门/README.md) · [总目录](../../README.md) · [Day 116 →](../day-116-cnn-卷积神经网络/README.md) · [在线阅读](https://python.geek0ne.com/day-115/)

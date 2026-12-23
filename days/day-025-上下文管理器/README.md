@@ -1228,3 +1228,8 @@ print(f"代码块耗时约 {t.elapsed:.2f} 秒")
 - [PEP 492 — Coroutines with async and await syntax](https://peps.python.org/pep-0492/)（异步上下文管理器）
 - [Effective Python — Item 34: Use with Statements for Resource Management](https://effectivepython.com/)
 - [Fluent Python — Chapter 15: Context Managers and else Blocks](https://www.oreilly.com/library/view/fluent-python/9781491946237/)
+
+---
+
+<!-- py200-nav -->
+[← Day 024](../day-024-装饰器进阶/README.md) · [总目录](../../README.md) · [Day 026 →](../day-026-字符串高级/README.md) · [在线阅读](https://python.geek0ne.com/day-025/)

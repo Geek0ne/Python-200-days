@@ -392,3 +392,8 @@ print('断点续算 == 一次性结果:', checkpoint.hexdigest() == one_shot)
 - [hmac 官方文档](https://docs.python.org/zh-cn/3/library/hmac.html)
 - RFC 2104（HMAC）、RFC 8018（PBKDF2）
 - OWASP Password Storage Cheat Sheet
+
+---
+
+<!-- py200-nav -->
+[← Day 146](../day-146-https-tls-抓包分析/README.md) · [总目录](../../README.md) · [Day 148 →](../day-148-对称与非对称加密/README.md) · [在线阅读](https://python.geek0ne.com/day-147/)

@@ -418,3 +418,7 @@ lab stopped
 
 ⚠️ 注意：CI 扫描仅针对自有或授权的 staging 环境。
 
+---
+
+<!-- py200-nav -->
+[← Day 187](../day-187-端口扫描与指纹识别/README.md) · [总目录](../../README.md) · [Day 189 →](../day-189-资产入库与趋势可视化/README.md) · [在线阅读](https://python.geek0ne.com/day-188/)

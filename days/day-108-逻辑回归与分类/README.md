@@ -699,3 +699,8 @@ model = LogisticRegression(max_iter=1000)
 | 多分类策略（OvR vs Softmax） | ⬜ |
 | 特征标准化的重要性 | ⬜ |
 | 正则化强度调优 | ⬜ |
+
+---
+
+<!-- py200-nav -->
+[← Day 107](../day-107-线性回归/README.md) · [总目录](../../README.md) · [Day 109 →](../day-109-决策树与随机森林/README.md) · [在线阅读](https://python.geek0ne.com/day-108/)

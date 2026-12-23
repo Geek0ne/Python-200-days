@@ -1096,3 +1096,8 @@ print("9" < "10")            # False：按字典序比会得出相反结论
 3. 给 `03` 加一条「构建可复现性」检查：同一个 commit 构建两次，
    比较 wheel 的 `RECORD` 里每个文件的 sha256，看哪些字段天生不稳定
    （提示：`RECORD` 自身、时间戳），想想为什么 PyPI 上的 wheel 仍然能对上摘要。
+
+---
+
+<!-- py200-nav -->
+[← Day 180](../day-180-自动化测试/README.md) · [总目录](../../README.md) · [Day 182 →](../day-182-运维平台-监控与告警/README.md) · [在线阅读](https://python.geek0ne.com/day-181/)

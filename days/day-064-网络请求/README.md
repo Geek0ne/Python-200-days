@@ -494,3 +494,8 @@ HTTP/3 的解法：改用 **QUIC**（基于 UDP 的传输协议）。每个流�
 | 批量请求 | requests.Session + 连接池 | 性能提升 10x+ |
 | 爬虫 | requests + Session + Headers | 模拟浏览器 |
 | 系统内置/无依赖 | urllib | 无需 pip install |
+
+---
+
+<!-- py200-nav -->
+[← Day 063](../day-063-csv-excel/README.md) · [总目录](../../README.md) · [Day 065 →](../day-065-web-框架入门/README.md) · [在线阅读](https://python.geek0ne.com/day-064/)

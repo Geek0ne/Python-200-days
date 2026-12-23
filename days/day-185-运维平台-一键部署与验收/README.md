@@ -407,3 +407,8 @@ K8s 的 MTTR 由这几段串起来：
 - 每个 `--self-test` 都在 `finally` 里停服务（否则端口泄漏会让下一次运行失败 —— 本日真机踩到）。
 - 演练结束确认：无残留 `platform-api` 进程、端口释放。
 - 本目录零第三方依赖，也无外部服务（无 Docker/Redis/ES），换一台有 Python 3.10+ 的机器即可复现。
+
+---
+
+<!-- py200-nav -->
+[← Day 184](../day-184-运维平台-日志收集与可视化/README.md) · [总目录](../../README.md) · [Day 186 →](../day-186-项目架构与子域名收集/README.md) · [在线阅读](https://python.geek0ne.com/day-185/)

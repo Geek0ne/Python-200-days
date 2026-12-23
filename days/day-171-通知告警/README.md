@@ -769,3 +769,8 @@ RECOVERED 事件**不受抑制窗口限制**，保证故障闭环可见。
 - SMTP RFC 5321（协议）· RFC 2047（标题编码）· RFC 2046（MIME）
 - 钉钉/企业微信机器人官方文档的「频率限制」与「IP 白名单」章节
 - 抖动与去抖：`hysteresis`（滞回阈值）—— 比固定抑制窗口更优的方案
+
+---
+
+<!-- py200-nav -->
+[← Day 170](../day-170-定时任务/README.md) · [总目录](../../README.md) · [Day 172 →](../day-172-docker容器化/README.md) · [在线阅读](https://python.geek0ne.com/day-171/)

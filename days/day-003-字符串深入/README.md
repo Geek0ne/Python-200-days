@@ -932,3 +932,8 @@ Bot
 - [PEP 3101 — Advanced String Formatting](https://www.python.org/dev/peps/pep-3101/)
 - CPython 源码：`Objects/unicodeobject.c` — 字符串对象的 C 实现
 - [Python Format Specification Mini-Language](https://docs.python.org/3/library/string.html#formatstrings)
+
+---
+
+<!-- py200-nav -->
+[← Day 002](../day-002-变量与数据类型/README.md) · [总目录](../../README.md) · [Day 004 →](../day-004-数字与运算/README.md) · [在线阅读](https://python.geek0ne.com/day-003/)

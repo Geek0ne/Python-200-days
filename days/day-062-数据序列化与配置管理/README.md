@@ -572,3 +572,8 @@ print(config["service_a"]["host"])
 | 高性能 RPC | msgpack / protobuf | 体积小、解析快 |
 | 日志输出 | JSON | 结构化、易于工具解析 |
 | 数据持久化 | JSON | 安全、兼容性好 |
+
+---
+
+<!-- py200-nav -->
+[← Day 061](../day-061-文件与路径操作/README.md) · [总目录](../../README.md) · [Day 063 →](../day-063-csv-excel/README.md) · [在线阅读](https://python.geek0ne.com/day-062/)

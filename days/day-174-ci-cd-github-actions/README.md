@@ -734,3 +734,8 @@ print(f"{label}_secs={time.perf_counter() - t0:.2f}")
 - `bench-requirements.txt` —— 基准用的依赖集
 
 `workflows/ci.yml` 末尾附了本课所有踩坑的注释，可以直接拷进自己的项目。
+
+---
+
+<!-- py200-nav -->
+[← Day 173](../day-173-docker-compose/README.md) · [总目录](../../README.md) · [Day 175 →](../day-175-ansible-批量部署/README.md) · [在线阅读](https://python.geek0ne.com/day-174/)

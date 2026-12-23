@@ -550,3 +550,8 @@ Pipeline 是「transformer 链 + 最后一个 estimator」的**线性**结构，
 ---
 
 > 📅 昨天 Day 111: 无监督学习 | 明天 Day 113: PyTorch 基础
+
+---
+
+<!-- py200-nav -->
+[← Day 111](../day-111-无监督学习/README.md) · [总目录](../../README.md) · [Day 113 →](../day-113-pytorch-基础/README.md) · [在线阅读](https://python.geek0ne.com/day-112/)

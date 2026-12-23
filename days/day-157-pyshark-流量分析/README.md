@@ -1354,3 +1354,8 @@ days/day-157-pyshark-流量分析/
 | 案例 2（48 行，`only_summaries=True` + 读 `http` 字段） | `02-advanced-filtering.py` | **修掉 AttributeError 级 bug**；加 BPF/display 对照与等价性验证 |
 | 案例 3（96 行，含 `x[1] if False else count` 死代码） | `03-traffic-analysis.py` | 清掉死代码；加连接跟踪与 7 个检测器；加误报控制与 CI 门禁 |
 | — | `pcap_lib.py`（新增） | 纯标准库引擎：让全部自检不依赖 pyshark/tshark |
+
+---
+
+<!-- py200-nav -->
+[← Day 156](../day-156-scapy-数据包构造/README.md) · [总目录](../../README.md) · [Day 158 →](../day-158-webshell-检测/README.md) · [在线阅读](https://python.geek0ne.com/day-157/)

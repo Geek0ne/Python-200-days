@@ -716,3 +716,8 @@ for n in (1, 2, 3, 10, 100):
 - [Visualgo — 排序算法可视化](https://visualgo.net/en/sorting)
 - [Python Sorting HOW TO](https://docs.python.org/3/howto/sorting.html)
 - [Timsort — Python 内置排序算法](https://en.wikipedia.org/wiki/Timsort)
+
+---
+
+<!-- py200-nav -->
+[← Day 028](../day-028-数据结构综合/README.md) · [总目录](../../README.md) · [Day 030 →](../day-030-阶段项目-命令行工具/README.md) · [在线阅读](https://python.geek0ne.com/day-029/)

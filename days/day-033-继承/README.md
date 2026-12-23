@@ -669,3 +669,8 @@ print(sorted(Plugin.registry))
 - [super() 详解 — Raymond Hettinger](https://rhettinger.wordpress.com/2011/05/26/super-considered-super/)
 - [Python abc 模块](https://docs.python.org/3/library/abc.html)
 - [Real Python — Python Inheritance](https://realpython.com/inheritance-python/)
+
+---
+
+<!-- py200-nav -->
+[← Day 032](../day-032-属性与方法/README.md) · [总目录](../../README.md) · [Day 034 →](../day-034-多态与鸭子类型/README.md) · [在线阅读](https://python.geek0ne.com/day-033/)

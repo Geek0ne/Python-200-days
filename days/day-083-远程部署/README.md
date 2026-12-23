@@ -701,3 +701,8 @@ pipeline {
 - **幂等 + 可回滚**：部署脚本要幂等、支持回滚，流水线失败时能自动/手动触发回滚。
 
 💡 提示：上面 YAML/Jenkinsfile 是示意片段，实际字段以所用平台版本为准；被调用的 `deploy.py` 就是第 2/3 题里那套 Fabric/Paramiko 部署逻辑，流水线只负责"在正确的阶段、带正确的环境和密钥"去调用它。
+
+---
+
+<!-- py200-nav -->
+[← Day 082](../day-082-fabric-paramiko-远程服务器自动化/README.md) · [总目录](../../README.md) · [Day 084 →](../day-084-监控告警系统/README.md) · [在线阅读](https://python.geek0ne.com/day-083/)

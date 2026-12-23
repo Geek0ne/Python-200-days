@@ -1272,3 +1272,8 @@ POST /api/config/rollback  body: {"version": 3}
 
 **明天（Day 165）**：交付面 —— 报告生成（把 Day 162/163/164 的产出汇总成一份
 可交付的资产审计报告）+ Docker 部署（一键复现整条流水线）。
+
+---
+
+<!-- py200-nav -->
+[← Day 163](../day-163-安全审计工具箱-二/README.md) · [总目录](../../README.md) · [Day 165 →](../day-165-安全审计工具箱-四/README.md) · [在线阅读](https://python.geek0ne.com/day-164/)

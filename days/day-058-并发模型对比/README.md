@@ -789,3 +789,8 @@ GIL (Global Interpreter Lock) 是 CPython 解释器中的全局锁，确保同�
 | 3.11 | TaskGroup 正式引入 | 异常处理更优雅 |
 | 3.12 | subinterpreters | 每个子解释器独立 GIL |
 | 3.13 | Free-threaded Python | 可选移除 GIL (实验性) |
+
+---
+
+<!-- py200-nav -->
+[← Day 057](../day-057-asyncio-进阶/README.md) · [总目录](../../README.md) · [Day 059 →](../day-059-c-扩展与性能优化/README.md) · [在线阅读](https://python.geek0ne.com/day-058/)

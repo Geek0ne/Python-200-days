@@ -352,3 +352,8 @@ print(f"每个成功会话期望消耗 Cookie 数: {1 / p_success:.2f}")
 
 - Day 133：UA 与 Cookie 池（验证码之前的身份伪装）
 - Day 135：JS 逆向入门（验证码参数加密的下一步）
+
+---
+
+<!-- py200-nav -->
+[← Day 133](../day-133-ua-cookie-池/README.md) · [总目录](../../README.md) · [Day 135 →](../day-135-js-逆向入门/README.md) · [在线阅读](https://python.geek0ne.com/day-134/)

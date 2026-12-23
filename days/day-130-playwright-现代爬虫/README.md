@@ -292,3 +292,8 @@ BrowserContext 相当于浏览器内的一个"无痕窗口"，是轻量隔离会
 
 - 官方文档：https://playwright.dev/python/
 - 明天预告：Day 131 爬虫策略 -- 去重、断点续爬、限速，把"能爬"变成"爬得稳、爬得久"。
+
+---
+
+<!-- py200-nav -->
+[← Day 129](../day-129-动态渲染-selenium/README.md) · [总目录](../../README.md) · [Day 131 →](../day-131-爬虫策略/README.md) · [在线阅读](https://python.geek0ne.com/day-130/)

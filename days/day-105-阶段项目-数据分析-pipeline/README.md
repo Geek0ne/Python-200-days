@@ -673,3 +673,8 @@ Pipeline 结果: None
 - [Pandas 官方文档 - Missing Data](https://pandas.pydata.org/docs/user_guide/missing_data.html)
 - [数据清洗最佳实践](https://towardsdatascience.com/data-cleaning-in-python/)
 - [ETL Pipeline 设计模式](https://www.enterprise-integration-patterns.com/)
+
+---
+
+<!-- py200-nav -->
+[← Day 104](../day-104-数据可视化/README.md) · [总目录](../../README.md) · [Day 106 →](../day-106-机器学习基础/README.md) · [在线阅读](https://python.geek0ne.com/day-105/)

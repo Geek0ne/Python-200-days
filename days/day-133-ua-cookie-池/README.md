@@ -316,3 +316,8 @@ print(s.cookies.get("token"))          # Cookie 已被 Session 持有
 
 - Day 132：代理池（IP 层伪装）
 - Day 134：验证码识别（Cookie 失效后的下一步）
+
+---
+
+<!-- py200-nav -->
+[← Day 132](../day-132-代理池搭建/README.md) · [总目录](../../README.md) · [Day 134 →](../day-134-验证码识别/README.md) · [在线阅读](https://python.geek0ne.com/day-133/)

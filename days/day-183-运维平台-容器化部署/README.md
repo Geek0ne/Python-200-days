@@ -860,3 +860,8 @@ print("自检通过：『干了活』与『没干活』都能被正确识别")
 - `code/requirements.txt` —— 锁版本依赖（`prometheus_client==0.26.0`）
 - `diagrams/README.md` —— 六张原理图
 - `exercises/checklist.md` —— 练习与检查表
+
+---
+
+<!-- py200-nav -->
+[← Day 182](../day-182-运维平台-监控与告警/README.md) · [总目录](../../README.md) · [Day 184 →](../day-184-运维平台-日志收集与可视化/README.md) · [在线阅读](https://python.geek0ne.com/day-183/)

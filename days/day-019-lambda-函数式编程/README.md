@@ -282,3 +282,8 @@ map
 `reduce(func, iterable, initial)` 从左到右把累积值和下一个元素喂给 `func`。给了 `initial`，它就是累积起点；不给，就用序列第一个元素当起点，因此**空序列会抛 TypeError**。求和、求积这类操作永远建议显式给初始值（`0` 或 `1`）。
 
 💡 提示：Python 3 把 `reduce` 移到了 `functools`，需要 `from functools import reduce`。日常代码里「过滤 + 变换 + 聚合」用推导式配 `sum()` 通常比三层嵌套的 `reduce/map/filter` 更好读，函数式工具更适合配合已有函数（如 `map(str.upper, words)`）使用。
+
+---
+
+<!-- py200-nav -->
+[← Day 018](../day-018-推导式/README.md) · [总目录](../../README.md) · [Day 020 →](../day-020-递归/README.md) · [在线阅读](https://python.geek0ne.com/day-019/)

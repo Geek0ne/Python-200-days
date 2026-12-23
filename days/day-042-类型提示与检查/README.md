@@ -485,3 +485,8 @@ pydantic 做的正是这件事的「工业级自动化」：
 ---
 
 > **延伸阅读：** [PEP 483 – The Theory of Type Hints](https://peps.python.org/pep-0483/) | [mypy 官方文档](https://mypy-lang.org/)
+
+---
+
+<!-- py200-nav -->
+[← Day 041](../day-041-solid-原则/README.md) · [总目录](../../README.md) · [Day 043 →](../day-043-数据类-dataclass/README.md) · [在线阅读](https://python.geek0ne.com/day-042/)

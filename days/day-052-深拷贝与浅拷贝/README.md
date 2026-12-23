@@ -563,3 +563,8 @@ except TypeError as e:
 ---
 
 > **明日预告**：Day 053 — 内存管理与垃圾回收，深入了解 Python 的内存管理机制。
+
+---
+
+<!-- py200-nav -->
+[← Day 051](../day-051-弱引用/README.md) · [总目录](../../README.md) · [Day 053 →](../day-053-内存管理与垃圾回收/README.md) · [在线阅读](https://python.geek0ne.com/day-052/)

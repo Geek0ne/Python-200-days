@@ -589,3 +589,8 @@ A/B 测试：把用户随机分桶，分别用模型 A/B，对比业务指标（
 - [PyTorch 官方教程](https://pytorch.org/tutorials/)
 - [FastAPI 官方文档](https://fastapi.tiangolo.com/)
 - [MLOps Best Practices](https://neptune.ai/blog/mlops-best-practices)
+
+---
+
+<!-- py200-nav -->
+[← Day 124](../day-124-时间序列预测/README.md) · [总目录](../../README.md) · [Day 126 →](../day-126-requests深入/README.md) · [在线阅读](https://python.geek0ne.com/day-125/)

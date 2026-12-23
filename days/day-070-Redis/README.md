@@ -262,3 +262,8 @@ if redis.call("get", KEYS[1]) == ARGV[1] then return redis.call("del", KEYS[1]) 
 - Cache-Aside + 删除式失效 + TTL 抖动，覆盖 80% 缓存需求
 - 队列用 `lpush/brpop`，锁用 `SET NX EX` + token 校验删除
 - 线上禁 `KEYS`，value 别贪大，内存设上限
+
+---
+
+<!-- py200-nav -->
+[← Day 069](../day-069-MySQL/README.md) · [总目录](../../README.md) · [Day 071 →](../day-071-orm深入-sqlalchemy/README.md) · [在线阅读](https://python.geek0ne.com/day-070/)

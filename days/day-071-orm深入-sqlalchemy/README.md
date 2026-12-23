@@ -906,3 +906,8 @@ if __name__ == "__main__":
 ## 明天预告
 
 Day 070 将学习**测试基础**——unittest 框架、pytest 实战、Mock 与 Patch、测试覆盖率。我们将为 API 编写完整的测试套件！
+
+---
+
+<!-- py200-nav -->
+[← Day 070](../day-070-Redis/README.md) · [总目录](../../README.md) · [Day 072 →](../day-072-测试与数据库安全/README.md) · [在线阅读](https://python.geek0ne.com/day-071/)

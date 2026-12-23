@@ -620,3 +620,8 @@ except StopIteration:
 - [PEP 380 — Syntax for Delegating to a Subgenerator](https://peps.python.org/pep-0380/)
 - [Python docs: Generator Types](https://docs.python.org/3/library/stdtypes.html#generator-types)
 - [Python docs: yield expression](https://docs.python.org/3/reference/expressions.html#yield-expressions)
+
+---
+
+<!-- py200-nav -->
+[← Day 021](../day-021-迭代器与可迭代对象/README.md) · [总目录](../../README.md) · [Day 023 →](../day-023-装饰器入门/README.md) · [在线阅读](https://python.geek0ne.com/day-022/)

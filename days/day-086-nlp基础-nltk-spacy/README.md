@@ -526,3 +526,8 @@ lemmatizer.lemmatize("better", pos='a')  # "good"
 ---
 
 > ⏭️ **明天预告：Day 087 — 状态机对话管理**
+
+---
+
+<!-- py200-nav -->
+[← Day 085](../day-085-websocket-通信/README.md) · [总目录](../../README.md) · [Day 087 →](../day-087-状态机对话管理/README.md) · [在线阅读](https://python.geek0ne.com/day-086/)

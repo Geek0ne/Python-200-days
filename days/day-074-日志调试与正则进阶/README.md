@@ -1605,3 +1605,8 @@ result = render(template, {"name": "Alice", "count": 5})
 ### 明天预告
 
 Day 073 我们将学习**包管理与虚拟环境**——如何管理 Python 依赖、创建虚拟环境、打包和发布自己的 Python 包。这是每个 Python 开发者必须掌握的技能！
+
+---
+
+<!-- py200-nav -->
+[← Day 073](../day-073-包管理与虚拟环境/README.md) · [总目录](../../README.md) · [Day 075 →](../day-075-阶段项目-标准库综合实战/README.md) · [在线阅读](https://python.geek0ne.com/day-074/)

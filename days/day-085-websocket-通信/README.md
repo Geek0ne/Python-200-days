@@ -536,3 +536,8 @@ websockets.exceptions.PayloadTooBig         # 消息过大
 - [RFC 6455 - The WebSocket Protocol](https://tools.ietf.org/html/rfc6455)
 - [MDN - WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
 - [Python asyncio 官方文档](https://docs.python.org/3/library/asyncio.html)
+
+---
+
+<!-- py200-nav -->
+[← Day 084](../day-084-监控告警系统/README.md) · [总目录](../../README.md) · [Day 086 →](../day-086-nlp基础-nltk-spacy/README.md) · [在线阅读](https://python.geek0ne.com/day-085/)

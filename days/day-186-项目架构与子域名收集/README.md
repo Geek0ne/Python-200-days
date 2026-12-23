@@ -447,3 +447,7 @@ rm -f /tmp/day186-subs.json /tmp/day186-crt.json \
 - 没有修改 `/etc/hosts`、DNS 配置；
 - 没有对 `python.org` 做端口扫描或漏洞探测，只做了 DNS 与 CT 查询。
 
+---
+
+<!-- py200-nav -->
+[← Day 185](../day-185-运维平台-一键部署与验收/README.md) · [总目录](../../README.md) · [Day 187 →](../day-187-端口扫描与指纹识别/README.md) · [在线阅读](https://python.geek0ne.com/day-186/)

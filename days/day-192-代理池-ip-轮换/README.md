@@ -706,3 +706,8 @@ for f in 00-proxy-lab.py 01-basic-proxy-rotation.py 02-pitfall-connect-and-env.p
   echo "== $f =="; python3 "$f" --self-test || exit 1
 done
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 191](../day-191-爬虫引擎架构与骨架/README.md) · [总目录](../../README.md) · [Day 193 →](../day-193-浏览器渲染与验证码识别/README.md) · [在线阅读](https://python.geek0ne.com/day-192/)

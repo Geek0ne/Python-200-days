@@ -1567,3 +1567,8 @@ Plan: 2 to change
 真实 Terraform 比这复杂得多：靠**依赖图**决定执行顺序（VPC → 子网 → 实例）；区分「就地更新」与「替换」（先 destroy 再 create）；用 `count` / `for_each` 展开多实例；`data` 数据源只读查询云端；还要做变量求值、模块展开，并由 provider 插件真正调用云 API。
 
 ⚠️ 注意：本例把机型变更简化成 `update`，真实 AWS provider 中不少字段变更会触发**资源替换**，plan 会标注 `destroy and then create replacement`——这意味着数据可能丢失，务必看清再 apply。本示例纯本地运行，不连云、不创建任何真实资源；要跑真 Terraform 需自行安装并准备账号凭证，练手建议先用 `local` / `null` provider。
+
+---
+
+<!-- py200-nav -->
+[← Day 178](../day-178-容器编排-k8s/README.md) · [总目录](../../README.md) · [Day 180 →](../day-180-自动化测试/README.md) · [在线阅读](https://python.geek0ne.com/day-179/)

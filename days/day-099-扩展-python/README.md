@@ -335,3 +335,8 @@ Pybind11 的做法是**让两套生命周期系统对接**：
 - **异常与生命周期**：C++ 线程抛出的异常不能直接穿过 Python 栈，要捕获后转成 Python 异常；确保 Python 解释器 finalize 前所有 C++ 线程已退出，否则回调会访问已销毁的解释器。
 
 ⚠️ 注意：释放 GIL 期间**绝不能触碰任何 PyObject**（包括读引用计数），否则就是未定义行为。
+
+---
+
+<!-- py200-nav -->
+[← Day 098](../day-098-python-内部机制/README.md) · [总目录](../../README.md) · [Day 100 →](../day-100-阶段里程碑-知识体系梳理/README.md) · [在线阅读](https://python.geek0ne.com/day-099/)

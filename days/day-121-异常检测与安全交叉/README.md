@@ -349,3 +349,8 @@ ERROR...    结构化
 | 网络流量特征工程 | 掌握常见衍生特征 |
 | 日志异常检测流程 | 理解端到端处理链 |
 | 方法选择与对比 | 能根据场景选择合适方法 |
+
+---
+
+<!-- py200-nav -->
+[← Day 120](../day-120-langchain-rag/README.md) · [总目录](../../README.md) · [Day 122 →](../day-122-推荐系统基础/README.md) · [在线阅读](https://python.geek0ne.com/day-121/)

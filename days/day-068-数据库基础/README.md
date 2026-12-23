@@ -924,3 +924,8 @@ if __name__ == "__main__":
 ## 明天预告
 
 Day 069 将学习**ORM 深入（SQLAlchemy）**——把数据库表映射成 Python 类，用面向对象的方式操作数据库。我们将构建一个电商数据模型，体验 ORM 的强大之处！
+
+---
+
+<!-- py200-nav -->
+[← Day 067](../day-067-fastapi入门/README.md) · [总目录](../../README.md) · [Day 069 →](../day-069-MySQL/README.md) · [在线阅读](https://python.geek0ne.com/day-068/)

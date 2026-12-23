@@ -1854,3 +1854,8 @@ import mymodule     # 缓存命中
 | 避免循环导入 | 延迟导入或重构提取公共模块 |
 | 版本控制 | 在 `.gitignore` 中添加 `__pycache__/` |
 | 组织代码 | 大项目用包（目录），小工具用模块（文件） |
+
+---
+
+<!-- py200-nav -->
+[← Day 013](../day-013-作用域与命名空间/README.md) · [总目录](../../README.md) · [Day 015 →](../day-015-阶段项目-python-工具箱/README.md) · [在线阅读](https://python.geek0ne.com/day-014/)

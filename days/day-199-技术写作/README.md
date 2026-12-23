@@ -843,3 +843,8 @@ python3 code/03-article-build.py article --out /tmp/day199-check
 - HTML5 规范：`id` 属性允许非 ASCII 字符
 - RSS 2.0 规范：`channel` / `item` 最小字段
 - 本日可发表成稿：`article/post.md`（体检 100 分，可独立作为博客发布）
+
+---
+
+<!-- py200-nav -->
+[← Day 198](../day-198-开源贡献/README.md) · [总目录](../../README.md) · [Day 200 →](../day-200-持续成长路径/README.md) · [在线阅读](https://python.geek0ne.com/day-199/)

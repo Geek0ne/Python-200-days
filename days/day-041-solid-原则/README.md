@@ -840,3 +840,7 @@ print("测试通过：无需真实数据库")
 
 > **下一章预告：Day 42 — 类型注解（Type Hints）**
 
+---
+
+<!-- py200-nav -->
+[← Day 040](../day-040-设计模式-行为型/README.md) · [总目录](../../README.md) · [Day 042 →](../day-042-类型提示与检查/README.md) · [在线阅读](https://python.geek0ne.com/day-041/)

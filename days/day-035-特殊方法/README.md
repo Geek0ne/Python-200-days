@@ -798,3 +798,8 @@ print(c())             # 1
 ✅ __hash__ + __eq__ —— 可哈希对象的正确实现
 ✅ 实战：向量类 —— 完整魔术方法集合
 ```
+
+---
+
+<!-- py200-nav -->
+[← Day 034](../day-034-多态与鸭子类型/README.md) · [总目录](../../README.md) · [Day 036 →](../day-036-封装与数据隐藏/README.md) · [在线阅读](https://python.geek0ne.com/day-035/)

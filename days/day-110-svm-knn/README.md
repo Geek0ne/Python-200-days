@@ -407,3 +407,8 @@ sklearn 的 `SVC` 内部默认用 OvO，`LinearSVC` 用 OvR。
 小例子：1000 样本、20 维 → 两者都试 + CV；5 万维文本 → 直接线性 SVM。
 
 💡 提示：两者都要先做特征缩放；用交叉验证决定，而不是凭感觉。
+
+---
+
+<!-- py200-nav -->
+[← Day 109](../day-109-决策树与随机森林/README.md) · [总目录](../../README.md) · [Day 111 →](../day-111-无监督学习/README.md) · [在线阅读](https://python.geek0ne.com/day-110/)

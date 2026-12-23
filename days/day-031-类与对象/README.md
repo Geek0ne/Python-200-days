@@ -632,3 +632,8 @@ B(自定义 repr)
 - [Python 特殊方法文档](https://docs.python.org/3/reference/datamodel.html#special-method-names)
 - [Real Python — OOP](https://realpython.com/python3-object-oriented-programming/)
 - [Python 数据模型详解](https://docs.python.org/3/reference/datamodel.html)
+
+---
+
+<!-- py200-nav -->
+[← Day 030](../day-030-阶段项目-命令行工具/README.md) · [总目录](../../README.md) · [Day 032 →](../day-032-属性与方法/README.md) · [在线阅读](https://python.geek0ne.com/day-031/)

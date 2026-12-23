@@ -525,3 +525,8 @@ KMeans 的 ARI≈0（和随机差不多，彻底失败），DBSCAN 的 ARI=1（�
 2. [scikit-learn PCA 文档](https://scikit-learn.org/stable/modules/decomposition.html#pca)
 3. 《统计学习方法》李航 — 聚类算法章节
 4. 《Python 机器学习》Sebastian Raschka — 无监督学习章节
+
+---
+
+<!-- py200-nav -->
+[← Day 110](../day-110-svm-knn/README.md) · [总目录](../../README.md) · [Day 112 →](../day-112-模型调优-pipeline/README.md) · [在线阅读](https://python.geek0ne.com/day-111/)

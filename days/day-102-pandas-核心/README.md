@@ -611,3 +611,8 @@ print(f"共 {rows} 行, value 总和 = {total}")
 - **换引擎**：数据实在太大时用 Dask/Polars 的惰性、并行读取。
 
 ⚠️ 注意：分块适合「可逐块累加」的统计（求和、计数、过滤）；若需要全局排序、跨块 join，则要先分块落盘再合并，或直接用 Dask 这类分布式框架。
+
+---
+
+<!-- py200-nav -->
+[← Day 101](../day-101-numpy-核心/README.md) · [总目录](../../README.md) · [Day 103 →](../day-103-pandas-进阶/README.md) · [在线阅读](https://python.geek0ne.com/day-102/)

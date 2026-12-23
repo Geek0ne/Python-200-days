@@ -888,3 +888,8 @@ def handle(user):
 - [Python 文档: 布尔运算](https://docs.python.org/zh-cn/3/reference/expressions.html#boolean-operations)
 - [Python 文档: 条件语句](https://docs.python.org/zh-cn/3/tutorial/controlflow.html#if-statements)
 - [PEP 308 — 三元表达式](https://peps.python.org/pep-0308/)
+
+---
+
+<!-- py200-nav -->
+[← Day 004](../day-004-数字与运算/README.md) · [总目录](../../README.md) · [Day 006 →](../day-006-列表/README.md) · [在线阅读](https://python.geek0ne.com/day-005/)

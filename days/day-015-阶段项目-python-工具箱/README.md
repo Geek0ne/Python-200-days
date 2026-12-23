@@ -414,3 +414,8 @@ print(history[-1])          # stats report（最近一条）
 ---
 
 > **提示：** 每个模块的代码都包含详细的类型注解、文档字符串和错误处理。建议先尝试自己实现，再对比参考实现。
+
+---
+
+<!-- py200-nav -->
+[← Day 014](../day-014-模块与包/README.md) · [总目录](../../README.md) · [Day 016 →](../day-016-文件io/README.md) · [在线阅读](https://python.geek0ne.com/day-015/)

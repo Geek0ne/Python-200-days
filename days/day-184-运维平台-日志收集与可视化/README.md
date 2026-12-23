@@ -593,3 +593,8 @@ ss -ltn | grep -q ":$PORT " && { echo "端口被占用，实验终止"; exit 2; 
 - 无残留进程：验证 `ps -eo cmd | grep -cE '[0]2-log-ingest|[0]3-log-collector'` 为 0。
 - 库文件、spill 文件、HTML 报告都在临时目录里，不进仓库。
 - 本目录不含任何需要外部服务的依赖（无 Docker、无 Redis、无 Elasticsearch）。
+
+---
+
+<!-- py200-nav -->
+[← Day 183](../day-183-运维平台-容器化部署/README.md) · [总目录](../../README.md) · [Day 185 →](../day-185-运维平台-一键部署与验收/README.md) · [在线阅读](https://python.geek0ne.com/day-184/)

@@ -1311,3 +1311,8 @@ $ python3 05-monitor-tool.py --duration 3 --interval 0.8 --out-dir /tmp/reports
 
 预告实例：`watchdog` 的 `FileSystemEventHandler` 与 `inotify` 的队列溢出问题 ——
 "你以为你在监控目录，其实你在监控一个会丢事件的队列"。
+
+---
+
+<!-- py200-nav -->
+[← Day 165](../day-165-安全审计工具箱-四/README.md) · [总目录](../../README.md) · [Day 167 →](../day-167-文件监控-watchdog/README.md) · [在线阅读](https://python.geek0ne.com/day-166/)

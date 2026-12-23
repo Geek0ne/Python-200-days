@@ -506,3 +506,8 @@ server.shutdown()
 在合法合规前提下的应对：降低速率 + 指数退避、用 Session 保持登录态、完善请求头、动态页面改用 Selenium/Playwright、必要时用代理池分散 IP，以及**优先使用官方 API**。
 
 ⚠️ 合规提示：遵守 robots.txt 与网站服务条款，控制频率不影响对方服务；不要破解验证码、绕过付费墙或抓取受保护的个人数据。对抗技术仅用于理解原理，生产环境应优先取得授权或使用官方接口。
+
+---
+
+<!-- py200-nav -->
+[← Day 125](../day-125-阶段项目-综合-ai-应用/README.md) · [总目录](../../README.md) · [Day 127 →](../day-127-beautifulsoup-lxml解析/README.md) · [在线阅读](https://python.geek0ne.com/day-126/)

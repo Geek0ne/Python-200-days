@@ -860,3 +860,8 @@ print(order_plugins(plugins))
   "最佳实践": "优先使用鸭子类型，需要契约时用 ABC",
   "常见陷阱": "过度使用 type() 检查会破坏多态"
 }
+
+---
+
+<!-- py200-nav -->
+[← Day 033](../day-033-继承/README.md) · [总目录](../../README.md) · [Day 035 →](../day-035-特殊方法/README.md) · [在线阅读](https://python.geek0ne.com/day-034/)

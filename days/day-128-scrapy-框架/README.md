@@ -416,3 +416,8 @@ Scrapy 基于 Twisted 的**异步事件循环**（单线程异步 IO，协作式
 - 官方文档：https://docs.scrapy.org/
 - 选择器文档：https://docs.scrapy.org/en/latest/topics/selectors.html
 - 明天预告：Day 129 动态渲染 —— 当页面内容是 JS 画出来的，Scrapy 抓到的只是空壳，怎么办？
+
+---
+
+<!-- py200-nav -->
+[← Day 127](../day-127-beautifulsoup-lxml解析/README.md) · [总目录](../../README.md) · [Day 129 →](../day-129-动态渲染-selenium/README.md) · [在线阅读](https://python.geek0ne.com/day-128/)

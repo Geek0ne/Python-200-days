@@ -660,3 +660,8 @@ sqlite3 /tmp/day191.sqlite 'select count(*), min(fetched_at), max(fetched_at) fr
 - [x] 靶站已停止，无残留进程；实验库在 `/tmp`，未入库
 
 明天（Day 192）在这套骨架上接代理池：出口 IP 轮换、健康检查、按目标分配。
+
+---
+
+<!-- py200-nav -->
+[← Day 190](../day-190-定时巡检与变更告警/README.md) · [总目录](../../README.md) · [Day 192 →](../day-192-代理池-ip-轮换/README.md) · [在线阅读](https://python.geek0ne.com/day-191/)

@@ -511,3 +511,8 @@ print("线性插值:", linear_fill(data))
 - [statsmodels 时间序列文档](https://www.statsmodels.org/stable/tsa.html)
 - [《时间序列分析与预测》- Hyndman](https://otexts.com/fpp3/)
 - [Kaggle 时间序列教程](https://www.kaggle.com/learn/time-series)
+
+---
+
+<!-- py200-nav -->
+[← Day 123](../day-123-模型部署/README.md) · [总目录](../../README.md) · [Day 125 →](../day-125-阶段项目-综合-ai-应用/README.md) · [在线阅读](https://python.geek0ne.com/day-124/)

@@ -479,3 +479,8 @@ SELECT * FROM records WHERE date BETWEEN '2024-01-01' AND '2024-12-31' AND statu
 ---
 
 > 📝 **学习笔记**：DSL 的核心价值是「让代码读起来像自然语言」。但要注意，DSL 的设计需要平衡表达力和可维护性——过度「魔法化」的 DSL 会让团队成员困惑。
+
+---
+
+<!-- py200-nav -->
+[← Day 096](../day-096-ast与代码分析/README.md) · [总目录](../../README.md) · [Day 098 →](../day-098-python-内部机制/README.md) · [在线阅读](https://python.geek0ne.com/day-097/)

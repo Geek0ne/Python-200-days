@@ -286,3 +286,8 @@ robots 下载次数: 1（3 个请求只下载 1 次）
 - 中国爬虫红线：绕反爬、抓 PII、打垮服务、实质性替代
 - 职业道德落地为三件事：**真实 UA、限速、只抓所需**
 - `urllib.robotparser` 标准库即可实现合规检查
+
+---
+
+<!-- py200-nav -->
+[← Day 141](../day-141-爬虫监控与告警/README.md) · [总目录](../../README.md) · [Day 143 →](../day-143-反爬项目实战-上/README.md) · [在线阅读](https://python.geek0ne.com/day-142/)

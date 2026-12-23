@@ -354,3 +354,8 @@ A 偶发失败一次后分数先降后升、最终保留；B 持续失败被扣�
 参考阅读：
 - requests proxies 文档：https://requests.readthedocs.io/en/latest/user/advanced/#proxies
 - aiohttp proxy 支持：https://docs.aiohttp.org/en/stable/client_advanced.html#proxy-support
+
+---
+
+<!-- py200-nav -->
+[← Day 131](../day-131-爬虫策略/README.md) · [总目录](../../README.md) · [Day 133 →](../day-133-ua-cookie-池/README.md) · [在线阅读](https://python.geek0ne.com/day-132/)

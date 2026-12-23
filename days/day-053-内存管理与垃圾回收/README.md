@@ -653,3 +653,8 @@ gc.garbage.clear()
 ---
 
 > **明日预告**：Day 054 — 并发入门：线程，理解 GIL 和多线程编程。
+
+---
+
+<!-- py200-nav -->
+[← Day 052](../day-052-深拷贝与浅拷贝/README.md) · [总目录](../../README.md) · [Day 054 →](../day-054-并发入门-线程/README.md) · [在线阅读](https://python.geek0ne.com/day-053/)
