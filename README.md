@@ -77,7 +77,7 @@
 |:----|:----:|
 | 📅 已完成天数 | **200 天** |
 | 📝 总提交次数 | ![Commits](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Geek0ne/Python-200-days/badges/commits.json) |
-| 📄 总代码行数 | **210,301 行** |
+| 📄 总代码行数 | **210,317 行** |
 | 📂 总文件数 | **1,472 个** |
 | 🏗️ 当前阶段 | **Phase 12 — 综合实战**（✅ 已完成，Day 200/200） |
 
