@@ -25,7 +25,15 @@ SKIP_SCRIPTS = {
 }
 
 
-def is_pure_stdlib(path: Path) -> bool:
+def is_pure_stdlib(path: Path, visited: set[Path] | None = None) -> bool:
+    """递归检查脚本及其同目录本地模块是否仅依赖 Python 标准库。"""
+    if visited is None:
+        visited = set()
+    resolved = path.resolve()
+    if resolved in visited:
+        return True
+    visited.add(resolved)
+
     try:
         tree = ast.parse(path.read_text(encoding="utf-8", errors="ignore"))
     except SyntaxError:
@@ -40,7 +48,15 @@ def is_pure_stdlib(path: Path) -> bool:
         for mod in mods:
             if mod in STDLIB:
                 continue
-            if (path.parent / f"{mod}.py").exists() or (path.parent / mod / "__init__.py").exists():
+            sibling_py = path.parent / f"{mod}.py"
+            sibling_pkg = path.parent / mod / "__init__.py"
+            if sibling_py.exists():
+                if not is_pure_stdlib(sibling_py, visited):
+                    return False
+                continue
+            if sibling_pkg.exists():
+                if not is_pure_stdlib(sibling_pkg, visited):
+                    return False
                 continue
             return False
     return True
