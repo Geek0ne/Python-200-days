@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 24 · 装饰器叠加顺序与陷阱</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>(function(){try{var t=localStorage.getItem('py200-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body class="lesson">
+<header class="lhead">
+  <div class="lhead-top">
+    <a class="back" href="index.html">← 返回 Day 24 正文</a>
+    <div class="head-actions">
+      <button class="theme-btn" type="button">☀️ 浅色</button>
+    </div>
+  </div>
+  <h1>Day 24 · 装饰器叠加顺序与陷阱</h1>
+</header>
+<div class="lwrap"><main class="lbody"><h1 id="_1">装饰器叠加顺序与陷阱</h1>
+<h2 id="_2">洋葱模型口诀</h2>
+<pre class="plain"><code>贴装饰：从里到外     @A @B @C → C先贴，A最后贴
+剥洋葱：从外到里     A先执行前置，再B，再C，最后原始函数</code></pre>
+<h2 id="_3">文本格式化例子</h2>
+<div class="codeblock"><div class="cb-head"><span class="cb-lang">python</span><button class="copy" type="button" onclick="copyCode(this)">复制</button></div><div class="cb-scroll"><div class="line-numbers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><pre class="hl-pre"><code class="hl"><span class="cl"><span class="nd">@bold</span>               <span class="c1"># 外层</span></span><span class="cl"><span class="nd">@italic</span>             <span class="c1"># 中间</span></span><span class="cl"><span class="nd">@underline</span>          <span class="c1"># 内层</span></span><span class="cl"><span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">():</span> <span class="o">...</span>     <span class="c1"># 原始函数</span></span><span class="cl"></span><span class="cl"><span class="c1"># 结果：&lt;b&gt;&lt;i&gt;&lt;u&gt;原始文本&lt;/u&gt;&lt;/i&gt;&lt;/b&gt;</span></span></code></pre></div></div>
+<h2 id="1">陷阱 1：顺序影响结果</h2>
+<div class="codeblock"><div class="cb-head"><span class="cb-lang">python</span><button class="copy" type="button" onclick="copyCode(this)">复制</button></div><div class="cb-scroll"><div class="line-numbers" aria-hidden="true"><span>1</span><span>2</span></div><pre class="hl-pre"><code class="hl"><span class="cl"><span class="nd">@bold</span> <span class="nd">@italic</span> <span class="err">→</span> <span class="o">&lt;</span><span class="n">b</span><span class="o">&gt;&lt;</span><span class="n">i</span><span class="o">&gt;</span><span class="n">Hello</span><span class="o">&lt;/</span><span class="n">i</span><span class="o">&gt;&lt;/</span><span class="n">b</span><span class="o">&gt;</span></span><span class="cl"><span class="nd">@italic</span> <span class="nd">@bold</span> <span class="err">→</span> <span class="o">&lt;</span><span class="n">i</span><span class="o">&gt;&lt;</span><span class="n">b</span><span class="o">&gt;</span><span class="n">Hello</span><span class="o">&lt;/</span><span class="n">b</span><span class="o">&gt;&lt;/</span><span class="n">i</span><span class="o">&gt;</span></span></code></pre></div></div>
+<h2 id="2">陷阱 2：验证顺序必须合理</h2>
+<div class="codeblock"><div class="cb-head"><span class="cb-lang">python</span><button class="copy" type="button" onclick="copyCode(this)">复制</button></div><div class="cb-scroll"><div class="line-numbers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><pre class="hl-pre"><code class="hl"><span class="cl"><span class="c1"># ✅ 先验证再转换</span></span><span class="cl"><span class="nd">@uppercase</span>                 <span class="c1"># 2. 后转换</span></span><span class="cl"><span class="nd">@validate_non_empty</span>        <span class="c1"># 1. 先验证</span></span><span class="cl"><span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">name</span><span class="p">):</span> <span class="k">return</span> <span class="n">name</span></span><span class="cl"></span><span class="cl"><span class="c1"># ❌ 先转换再验证</span></span><span class="cl"><span class="nd">@validate_non_empty</span>        <span class="c1"># 2. 后验证（可能已为空）</span></span><span class="cl"><span class="nd">@uppercase</span>                 <span class="c1"># 1. 先转换</span></span><span class="cl"><span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">name</span><span class="p">):</span> <span class="k">return</span> <span class="n">name</span></span></code></pre></div></div>
+<h2 id="3">陷阱 3：缓存 + 重试顺序</h2>
+<div class="codeblock"><div class="cb-head"><span class="cb-lang">python</span><button class="copy" type="button" onclick="copyCode(this)">复制</button></div><div class="cb-scroll"><div class="line-numbers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><pre class="hl-pre"><code class="hl"><span class="cl"><span class="c1"># 方式 1：缓存外层，重试内层</span></span><span class="cl"><span class="nd">@cache_result</span>              <span class="c1"># 缓存失败的 None！</span></span><span class="cl"><span class="nd">@retry</span>                     <span class="c1"># 重试直到成功或失败</span></span><span class="cl"><span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">():</span> <span class="o">...</span></span><span class="cl"></span><span class="cl"><span class="c1"># 方式 2：重试外层，缓存内层（推荐）</span></span><span class="cl"><span class="nd">@retry</span>                     <span class="c1"># 失败重试</span></span><span class="cl"><span class="nd">@cache_result</span>              <span class="c1"># 仅缓存成功结果</span></span><span class="cl"><span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">():</span> <span class="o">...</span></span></code></pre></div></div>
+<h2 id="_4">关注点分离原则</h2>
+<p>每个装饰器只做<strong>一件事</strong>，且不依赖其他装饰器的存在。</p></main></div>
+<button class="backtop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script>
+
+function copyCode(btn) {
+  var pre = btn.closest('.codeblock').querySelector('pre');
+  var original = btn.textContent;
+  function show(text) {
+    btn.textContent = text;
+    setTimeout(function () { btn.textContent = original; }, 1800);
+  }
+  function fallback() {
+    var area = document.createElement('textarea');
+    area.value = pre.innerText;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    area.remove();
+    show(copied ? '已复制' : '复制失败，请手动选择');
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(pre.innerText).then(function () {
+      show('已复制');
+    }).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+
+(function () {
+  var btn = document.querySelector('.backtop');
+  if (!btn) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function toggle() { btn.classList.toggle('show', window.scrollY > 400); }
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+
+
+(function () {
+  var btn = document.querySelector('.theme-btn');
+  if (!btn) return;
+  function current() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  function paint(t) {
+    btn.textContent = t === 'dark' ? '☀️ 浅色' : '🌙 深色';
+    btn.setAttribute('aria-label', t === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+  }
+  function rerenderMermaid(t) {
+    if (!window.mermaid) return;
+    var nodes = document.querySelectorAll('.mermaid[data-src]');
+    if (!nodes.length) return;
+    nodes.forEach(function (el) {
+      el.removeAttribute('data-processed');
+      el.textContent = el.getAttribute('data-src');
+    });
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: t === 'dark' ? 'dark' : 'default' });
+    mermaid.run();
+  }
+  paint(current());
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('py200-theme', next); } catch (e) {}
+    paint(next);
+    rerenderMermaid(next);
+  });
+})();
+
+</script>
+</body>
+</html>
